@@ -1,0 +1,1146 @@
+/* ========================================================
+   مركز البطانة للعلوم والتكنولوجيا | رفاعة • السودان
+   Styling for Single-Screen Educational Platform
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+    --navy-dark: #051829;
+    --navy-main: #082138;
+    --navy-text: #0a2540;
+    --teal-primary: #008b9b;
+    --teal-hover: #007584;
+    --teal-light: #eef8f9;
+    --teal-border: #d2eff2;
+    --accent-gold: #f59e0b;
+    --accent-emerald: #10b981;
+    --sidebar-width-expanded: 18rem; /* 288px */
+    --sidebar-width-collapsed: 5.25rem; /* 84px */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background-color: #f8fcfd;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Sidebar Animations and Layout */
+#platformSidebar {
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
+}
+
+#platformSidebar.collapsed {
+    width: var(--sidebar-width-collapsed);
+}
+
+#platformSidebar.collapsed .sidebar-text,
+#platformSidebar.collapsed .sidebar-badge,
+#platformSidebar.collapsed .sidebar-header-text,
+#platformSidebar.collapsed .sidebar-section-title {
+    display: none !important;
+}
+
+#platformSidebar.collapsed .sidebar-link {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+#platformSidebar.collapsed .sidebar-link i {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+#platformSidebar.collapsed .sidebar-logo-container {
+    justify-content: center;
+}
+
+/* Active Nav Item */
+.sidebar-link {
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, rgba(0, 139, 155, 0.25), rgba(8, 33, 56, 0.4));
+    color: #38bdf8 !important;
+    border-right: 4px solid #008b9b;
+    box-shadow: inset 0 0 12px rgba(0, 139, 155, 0.15);
+}
+
+.sidebar-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    transform: translateX(-3px);
+}
+
+/* View Container Transitions */
+.platform-view {
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.platform-view.active-view {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Glass & Card Effects */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(210, 239, 242, 0.8);
+}
+
+.card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px -10px rgba(8, 33, 56, 0.1);
+    border-color: #008b9b;
+}
+
+/* Glowing Border & Gradient text */
+.gradient-text-teal {
+    background: linear-gradient(135deg, #0a2540 0%, #008b9b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-badge-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 139, 155, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(0, 139, 155, 0);
+    }
+}
+.pulse-glow {
+    animation: pulseGlow 2.5s infinite;
+}
+
+/* Direction Fixes for English & Numbers */
+.dir-ltr {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* QR Camera Scanner Animation */
+@keyframes scanLine {
+    0% { top: 10%; }
+    50% { top: 85%; }
+    100% { top: 10%; }
+}
+.qr-scan-line {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+    box-shadow: 0 0 8px #f59e0b, 0 0 16px rgba(245,158,11,0.5);
+    animation: scanLine 2s ease-in-out infinite;
+}
+
+/* Admin Tab System */
+.admin-panel {
+    animation: fadeInPanel 0.2s ease;
+}
+@keyframes fadeInPanel {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.active-admin-tab {
+    background-color: #008b9b !important;
+    color: white !important;
+}
+
+/* Instructor photo preview in course form */
+#instructorPhotoPreview {
+    transition: all 0.3s ease;
+}
+
+/* User-select text in content areas */
+#mainViewport p,
+#mainViewport span,
+#mainViewport h1,
+#mainViewport h2,
+#mainViewport h3,
+#mainViewport h4,
+#mainViewport strong,
+#mainViewport li {
+    user-select: text;
+}
+
+/* Ticker Marquee Animation */
+.ticker-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+.ticker-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: tickerAnim 22s linear infinite;
+    will-change: transform;
+}
+.ticker-wrapper:hover .ticker-track {
+    animation-play-state: paused;
+}
+@keyframes tickerAnim {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ========================================================
+   DARK THEME STYLES (الوضع الليلي الاحترافي)
+   ======================================================== */
+html.dark-theme,
+body.dark-theme {
+    background-color: #04101c !important;
+    color: #e2e8f0 !important;
+}
+
+.dark-theme #platformTopbar {
+    background-color: #06192a !important;
+    border-color: #0e3557 !important;
+}
+
+.dark-theme #platformTopbar h2,
+.dark-theme #platformTopbar span {
+    color: #f8fafc !important;
+}
+
+.dark-theme #globalPlatformSearch {
+    background-color: #082138 !important;
+    border-color: #11426e !important;
+    color: #f8fafc !important;
+}
+
+.dark-theme #globalPlatformSearch::placeholder {
+    color: #94a3b8 !important;
+}
+
+.dark-theme #searchResultsDropdown {
+    background-color: #071e33 !important;
+    border-color: #11426e !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7) !important;
+}
+
+.dark-theme #searchResultsDropdown strong {
+    color: #f8fafc !important;
+}
+
+.dark-theme #searchResultsDropdown .hover\:bg-teal-50\/60:hover,
+.dark-theme #searchResultsDropdown .hover\:bg-amber-50\/60:hover,
+.dark-theme #searchResultsDropdown .hover\:bg-indigo-50\/60:hover,
+.dark-theme #searchResultsDropdown .hover\:bg-emerald-50\/60:hover,
+.dark-theme #searchResultsDropdown .hover\:bg-rose-50\/60:hover {
+    background-color: #0a2945 !important;
+}
+
+.dark-theme #sudanClock {
+    background-color: #082138 !important;
+    border-color: #11426e !important;
+    color: #cbd5e1 !important;
+}
+
+.dark-theme main#mainViewport {
+    background-color: #04101c !important;
+}
+
+.dark-theme .bg-white {
+    background-color: #081d30 !important;
+    border-color: #0f395e !important;
+    color: #e2e8f0 !important;
+}
+
+.dark-theme .bg-slate-50,
+.dark-theme .bg-\[\#f8fcfd\] {
+    background-color: #051624 !important;
+    border-color: #0f395e !important;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4,
+.dark-theme strong,
+.dark-theme .text-\[\#0a2540\],
+.dark-theme .text-\[\#082138\] {
+    color: #f8fafc !important;
+}
+
+.dark-theme p,
+.dark-theme .text-slate-600,
+.dark-theme .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+
+.dark-theme .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+.dark-theme .border-slate-200,
+.dark-theme .border-slate-300,
+.dark-theme .border-slate-100 {
+    border-color: #0e3557 !important;
+}
+
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+    background-color: #06192a !important;
+    border-color: #11426e !important;
+    color: #f8fafc !important;
+}
+
+.dark-theme footer {
+    background-color: #06192a !important;
+    border-color: #0e3557 !important;
+    color: #94a3b8 !important;
+}
+
+.dark-theme footer span {
+    color: #cbd5e1 !important;
+}
+
+/* ========================================================
+   OFFICIAL UNIFIED CERTIFICATE TEMPLATE (نموذج شهادة الحضور الرسمي المطابق)
+   ======================================================== */
+.butana-cert-modal {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    max-width: 920px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(8, 33, 56, 0.35);
+    direction: rtl;
+    text-align: right;
+    color: #0f2e4a;
+}
+
+.butana-cert-sheet {
+    position: relative;
+    width: 100%;
+    background: #fbf9f1;
+    border: 7px solid #0d335c;
+    padding: 3px;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    color: #0f2e4a;
+    direction: rtl;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+}
+
+.butana-cert-gold-rim {
+    border: 3px solid #c3a64b;
+    background: #fbf9f1;
+}
+
+.butana-cert-teal-band {
+    position: relative;
+    background: #107c7e;
+    padding: 13px;
+    box-sizing: border-box;
+}
+
+.butana-cert-inner-white {
+    position: relative;
+    background: radial-gradient(circle at center, #fdfbf4 0%, #fbf9f1 68%, #f8f5e9 100%);
+    padding: 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.butana-cert-inner-gold {
+    position: relative;
+    border: 2px solid #c8a23d;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+.butana-cert-inner-navy {
+    position: relative;
+    border: 1px solid #1b4d6e;
+    padding: 18px 28px 16px 28px;
+    box-sizing: border-box;
+    min-height: 495px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Top-center diamond ornament on the gold rim */
+.butana-cert-top-ornament {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.butana-cert-top-ornament .orn-dot {
+    width: 4px;
+    height: 4px;
+    background: #e1c568;
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+.butana-cert-top-ornament .orn-diamond {
+    width: 11px;
+    height: 11px;
+    background: #107c7e;
+    border: 2px solid #e1c568;
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+/* Four quarter-circle corner ornaments */
+.butana-cert-corner {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.butana-cert-corner-tl { top: 0; left: 0; transform: scaleX(1) scaleY(1); }
+.butana-cert-corner-tr { top: 0; right: 0; transform: scaleX(-1) scaleY(1); }
+.butana-cert-corner-bl { bottom: 0; left: 0; transform: scaleX(1) scaleY(-1); }
+.butana-cert-corner-br { bottom: 0; right: 0; transform: scaleX(-1) scaleY(-1); }
+
+/* Center watermark */
+.butana-cert-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.butana-cert-watermark-circle {
+    width: 390px;
+    height: 390px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(226, 212, 165, 0.34) 0%, rgba(226, 212, 165, 0.16) 72%, rgba(226, 212, 165, 0) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.butana-cert-watermark img {
+    width: 320px;
+    height: 320px;
+    object-fit: contain;
+    opacity: 0.13;
+}
+
+/* Content layers */
+.butana-cert-content {
+    position: relative;
+    z-index: 2;
+}
+
+.butana-cert-header {
+    display: grid;
+    grid-template-columns: 96px 1fr 96px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+}
+
+.butana-cert-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.butana-cert-logo-box img {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+}
+
+.butana-cert-header-center {
+    text-align: center;
+    line-height: 1.25;
+}
+
+.butana-cert-org-ar {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    color: #0d335c;
+    letter-spacing: -0.2px;
+}
+
+.butana-cert-org-en {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0e7678;
+    letter-spacing: 0.2px;
+    margin-top: 1px;
+    direction: ltr;
+}
+
+.butana-cert-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b3f52;
+}
+
+.butana-cert-meta-sep {
+    color: #6b7f91;
+    font-weight: 400;
+}
+
+.butana-cert-license-dots {
+    display: inline-block;
+    min-width: 72px;
+    border-bottom: 1.5px dotted #4a5d6e;
+    text-align: center;
+    padding: 0 4px;
+    line-height: 1.1;
+    font-family: monospace;
+    direction: ltr;
+}
+
+.butana-cert-serial-val {
+    color: #7d242c;
+    font-weight: 900;
+    font-family: 'Cairo', 'Inter', sans-serif;
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+}
+
+/* Title & divider */
+.butana-cert-title-wrap {
+    text-align: center;
+    margin-top: 2px;
+}
+
+.butana-cert-title {
+    margin: 0;
+    font-family: 'Amiri', 'Cairo', Georgia, serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.18;
+    background: linear-gradient(180deg, #dfbc52 0%, #c49729 58%, #9e7518 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(130, 95, 15, 0.18));
+}
+
+.butana-cert-divider {
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(16, 124, 126, 0.15) 0%, #107c7e 12%, #107c7e 88%, rgba(16, 124, 126, 0.15) 100%);
+    margin: 6px 0 8px 0;
+}
+
+/* Body */
+.butana-cert-body {
+    text-align: center;
+    padding: 0 18px;
+}
+
+.butana-cert-subtitle {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0e7678;
+    margin-bottom: 4px;
+}
+
+.butana-cert-intro {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #163047;
+}
+
+.butana-cert-student-line {
+    margin: 12px auto 12px auto;
+    max-width: 78%;
+    border-bottom: 2px dotted #1b364d;
+    padding: 2px 14px 4px 14px;
+    min-height: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.butana-cert-student-name {
+    font-size: 21px;
+    font-weight: 900;
+    color: #0d335c;
+    line-height: 1.25;
+}
+
+.butana-cert-paragraph {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f3243;
+    line-height: 1.9;
+}
+
+.butana-cert-course-highlight {
+    color: #8b2024;
+    font-weight: 900;
+}
+
+.butana-cert-hours-highlight {
+    color: #0d335c;
+    font-weight: 900;
+}
+
+.butana-cert-date-row {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1f3243;
+}
+
+.butana-cert-date-val {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+    font-weight: 800;
+}
+
+/* Footer 3 columns */
+.butana-cert-footer {
+    display: grid;
+    grid-template-columns: 1fr 160px 1fr;
+    align-items: start;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 0 24px 6px 24px;
+}
+
+.butana-cert-sign-col {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.butana-cert-sign-role {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0e7678;
+    line-height: 1.3;
+}
+
+.butana-cert-sign-name {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0d335c;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+.butana-cert-sign-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0e7678;
+    text-decoration: none;
+    margin-top: 2px;
+    direction: ltr;
+    word-break: break-all;
+}
+
+.butana-cert-sign-url:hover {
+    text-decoration: underline;
+}
+
+.butana-cert-seal-wrap {
+    margin: 6px 0 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.butana-cert-seal-img {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    opacity: 0.34;
+    filter: grayscale(40%) contrast(0.95);
+}
+
+.butana-cert-signature-line {
+    font-size: 11px;
+    font-weight: 700;
+    color: #263a4c;
+    margin-top: 2px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.butana-cert-sig-dots {
+    display: inline-block;
+    width: 78px;
+    border-bottom: 1.5px dotted #4a5d6e;
+}
+
+/* Center unified QR column */
+.butana-cert-qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding-top: 2px;
+}
+
+.butana-cert-qr-box {
+    width: 96px;
+    height: 96px;
+    background: #ffffff;
+    padding: 5px;
+    border: 1px solid #d5dde3;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(13, 51, 92, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.butana-cert-qr-box img,
+.butana-cert-qr-box canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+.butana-cert-qr-caption {
+    margin-top: 5px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #163047;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.butana-cert-qr-url {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #0e7678;
+    text-decoration: none;
+    direction: ltr;
+    line-height: 1.25;
+    white-space: nowrap;
+    margin-top: 1px;
+}
+
+.butana-cert-qr-url:hover {
+    text-decoration: underline;
+}
+
+/* Dark theme protection: Official certificate always keeps authentic colors */
+.dark-theme .butana-cert-modal {
+    background: #0b2236 !important;
+    border: 1px solid #163c5e !important;
+}
+
+.dark-theme .butana-cert-sheet,
+.dark-theme .butana-cert-gold-rim,
+.dark-theme .butana-cert-inner-white {
+    background: #fbf9f1 !important;
+    color: #0f2e4a !important;
+}
+
+.dark-theme .butana-cert-teal-band {
+    background: #107c7e !important;
+}
+
+.dark-theme .butana-cert-org-ar,
+.dark-theme .butana-cert-student-name,
+.dark-theme .butana-cert-sign-name {
+    color: #0d335c !important;
+}
+
+.dark-theme .butana-cert-org-en,
+.dark-theme .butana-cert-subtitle,
+.dark-theme .butana-cert-sign-role,
+.dark-theme .butana-cert-qr-url,
+.dark-theme .butana-cert-sign-url {
+    color: #0e7678 !important;
+}
+
+.dark-theme .butana-cert-intro,
+.dark-theme .butana-cert-paragraph,
+.dark-theme .butana-cert-date-row,
+.dark-theme .butana-cert-meta-row,
+.dark-theme .butana-cert-signature-line,
+.dark-theme .butana-cert-qr-caption {
+    color: #1f3243 !important;
+}
+
+.dark-theme .butana-cert-serial-val,
+.dark-theme .butana-cert-course-highlight {
+    color: #8b2024 !important;
+}
+
+.dark-theme .butana-cert-hours-highlight {
+    color: #0d335c !important;
+}
+
+.dark-theme .butana-cert-title {
+    background: linear-gradient(180deg, #dfbc52 0%, #c49729 58%, #9e7518 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+}
+
+.dark-theme .butana-cert-qr-box {
+    background: #ffffff !important;
+    border-color: #d5dde3 !important;
+}
+
+/* Responsive mobile layout for certificate preview */
+@media (max-width: 720px) {
+    .butana-cert-modal {
+        padding: 8px;
+        border-radius: 14px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .butana-cert-sheet {
+        border-width: 4px;
+        padding: 2px;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    .butana-cert-gold-rim {
+        border-width: 2px;
+    }
+    .butana-cert-teal-band {
+        padding: 6px;
+    }
+    .butana-cert-inner-white {
+        padding: 2px;
+    }
+    .butana-cert-inner-gold {
+        border-width: 1.5px;
+        padding: 2px;
+    }
+    .butana-cert-corner {
+        width: 30px;
+        height: 30px;
+    }
+    .butana-cert-top-ornament {
+        display: none;
+    }
+    .butana-cert-inner-navy {
+        padding: 10px 6px 8px 6px;
+        min-height: auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .butana-cert-watermark-circle {
+        width: 185px;
+        height: 185px;
+    }
+    .butana-cert-watermark img {
+        width: 150px;
+        height: 150px;
+    }
+    .butana-cert-header {
+        grid-template-columns: 38px minmax(0, 1fr) 38px;
+        padding: 0 14px;
+        gap: 4px;
+    }
+    .butana-cert-logo-box img {
+        width: 36px;
+        height: 36px;
+    }
+    .butana-cert-org-ar {
+        font-size: 12.5px;
+        line-height: 1.2;
+    }
+    .butana-cert-org-en {
+        font-size: 7.5px;
+    }
+    .butana-cert-meta-row {
+        font-size: 6.5px;
+        gap: 3px;
+        margin-top: 2px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    .butana-cert-license-dots {
+        min-width: 24px;
+    }
+    .butana-cert-title {
+        font-size: 22px;
+    }
+    .butana-cert-divider {
+        margin: 2px 0 4px 0;
+    }
+    .butana-cert-body {
+        padding: 0 4px;
+    }
+    .butana-cert-subtitle {
+        font-size: 8px;
+        margin-bottom: 1px;
+    }
+    .butana-cert-intro {
+        font-size: 9px;
+    }
+    .butana-cert-student-line {
+        max-width: 88%;
+        min-height: 22px;
+        margin: 4px auto 5px auto;
+        padding: 1px 6px 2px 6px;
+    }
+    .butana-cert-student-name {
+        font-size: 12px;
+    }
+    .butana-cert-paragraph {
+        font-size: 7.8px;
+        line-height: 1.65;
+    }
+    .butana-cert-date-row {
+        font-size: 7.5px;
+        margin-top: 3px;
+    }
+    .butana-cert-footer {
+        grid-template-columns: minmax(0, 1fr) 86px minmax(0, 1fr);
+        padding: 0 2px 2px 2px;
+        gap: 3px;
+        margin-top: 5px;
+    }
+    .butana-cert-sign-col {
+        padding-top: 3px;
+        min-width: 0;
+    }
+    .butana-cert-sign-role {
+        font-size: 8px;
+    }
+    .butana-cert-sign-name {
+        font-size: 8px;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+    .butana-cert-seal-wrap {
+        margin: 3px 0 2px 0;
+    }
+    .butana-cert-seal-img {
+        width: 30px;
+        height: 30px;
+    }
+    .butana-cert-signature-line {
+        font-size: 6px;
+        gap: 2px;
+    }
+    .butana-cert-sig-dots {
+        width: 28px;
+    }
+    .butana-cert-qr-col {
+        min-width: 0;
+    }
+    .butana-cert-qr-box {
+        width: 48px;
+        height: 48px;
+        padding: 2px;
+    }
+    .butana-cert-qr-caption {
+        font-size: 5px;
+        white-space: nowrap;
+        margin-top: 2px;
+    }
+    .butana-cert-qr-url {
+        font-size: 4.5px;
+        white-space: nowrap;
+    }
+}
+
+/* Print Stylesheet for Official Single Document Printing (طباعة شهادة واحدة فقط في صفحة واحدة نظيفة) */
+@page butana-cert-landscape {
+    size: A4 landscape;
+    margin: 5mm;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    html, body {
+        background: white !important;
+        color: black !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* إخفاء واجهة المنصة بالكامل وقوائمها وجداولها وكل العناصر خارج المودال */
+    body > *:not(#universalModal):not(#adminModal) {
+        display: none !important;
+    }
+
+    #platformSidebar,
+    #platformTopbar,
+    #mainViewport,
+    #mobileSidebarDrawer,
+    header,
+    footer,
+    aside,
+    nav,
+    .no-print,
+    #universalModal.hidden,
+    #adminModal.hidden {
+        display: none !important;
+    }
+
+    /* إظهار فقط حاوية المودال المفتوحة للشهادة */
+    #universalModal:not(.hidden),
+    #adminModal:not(.hidden) {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #universalModalContent,
+    #adminModalContent {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* الشهادة المطبوعة تكون الوحيدة في صفحة الطباعة */
+    .print-area {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        padding: 15px !important;
+        border: 2px solid #082138 !important;
+        background: white !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* طباعة نموذج شهادة الحضور الرسمية بالعرض A4 Landscape مطابقاً للصورة */
+    .butana-cert-modal.print-area {
+        page: butana-cert-landscape;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .butana-cert-sheet {
+        width: 100% !important;
+        border-width: 8px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        box-shadow: none !important;
+    }
+
+    .butana-cert-inner-navy {
+        min-height: 173mm !important;
+        padding: 20px 30px 18px 30px !important;
+    }
+
+    .butana-cert-title {
+        -webkit-text-fill-color: #c49729 !important;
+        color: #c49729 !important;
+        background: none !important;
+    }
+
+    main .print-area {
+        display: none !important;
+    }
+}
