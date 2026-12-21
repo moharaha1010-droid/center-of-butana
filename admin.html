@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة مركز البطانة للعلوم والتكنولوجيا | رفاعة</title>
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode Generator Library (Local Standalone QRCode.js) -->
+    <script src="js/qrcode.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cloud-sync.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html, body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fcfd;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            min-height: 100vh !important;
+            height: auto !important;
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+            touch-action: pan-y !important;
+            scroll-behavior: smooth;
+        }
+        main {
+            overflow: visible !important;
+            height: auto !important;
+        }
+        .tab-btn.active { background-color: #008b9b !important; color: #ffffff !important; }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #008b9b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #007584;
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            html, body {
+                background: white !important;
+                color: black !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                width: 100% !important;
+                height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            body > *:not(#adminModal) {
+                display: none !important;
+            }
+            header,
+            main,
+            .no-print,
+            #adminModal.hidden {
+                display: none !important;
+            }
+            #adminModal:not(.hidden) {
+                position: static !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            #adminModalContent {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-area:not(.butana-cert-modal) {
+                display: block !important;
+                position: relative !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 15px !important;
+                border: 2px solid #082138 !important;
+                background: white !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-inside: avoid !important;
+                box-shadow: none !important;
+            }
+            .butana-cert-modal.print-area {
+                page: butana-cert-landscape;
+                display: block !important;
+                position: relative !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Admin Header -->
+    <header class="bg-[#082138] text-white px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-md shrink-0 no-print">
+        <div class="flex items-center gap-3">
+            <img src="assets/images/logo.png" alt="شعار" class="w-10 h-10 object-contain">
+            <div>
+                <h1 class="text-sm sm:text-base font-black leading-tight">لوحة تحكم إدارة المركز</h1>
+                <span class="text-[11px] text-[#008b9b] font-bold">مركز البطانة للعلوم والتكنولوجيا — رفاعة</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+            <!-- زر حالة ومزامنة قاعدة البيانات الموحدة لجميع الأجهزة (GitHub Pages / Cloud) -->
+            <button onclick="openCloudSyncModal()" id="cloudSyncBtn" class="py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-bold transition-all flex items-center gap-1.5 text-emerald-200 shadow-sm" title="مزامنة قاعدة البيانات عبر الأجهزة">
+                <i id="cloudSyncIcon" class="fas fa-cloud text-emerald-300"></i>
+                <span id="cloudSyncBtnText" class="hidden md:inline">مزامنة قاعدة البيانات</span>
+            </button>
+            <!-- زر الإعدادات في واجهة الأدمن (تغيير كلمة السر واسم المستخدم + تغيير اللغة + تغيير الوضع) -->
+            <button onclick="openAdminSettingsModal()" id="adminSettingsBtn" class="py-2 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-all flex items-center gap-1.5 text-cyan-200 shadow-sm" title="الإعدادات">
+                <i class="fas fa-gear text-cyan-400"></i>
+                <span id="adminSettingsBtnText">الإعدادات</span>
+            </button>
+            <button onclick="adminLogout()" id="adminLogoutBtn" class="py-2 px-3 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-xs font-bold transition-all flex items-center gap-1.5 text-white shadow-sm" title="تسجيل الخروج">
+                <i class="fas fa-right-from-bracket"></i>
+                <span id="adminLogoutBtnText" class="hidden sm:inline">تسجيل الخروج</span>
+            </button>
+            <a href="index.html" id="adminBackLink" class="py-2 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-all flex items-center gap-1.5 text-cyan-200">
+                <i class="fas fa-arrow-left"></i>
+                <span id="adminBackLinkText" class="hidden sm:inline">الواجهة الرئيسية</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Sub Navigation & Fast Actions -->
+    <div id="adminSubNav" class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-sm no-print">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button onclick="showAdminTab('partner-requests')" id="tabBtn-partner-requests" class="tab-btn active py-2 px-3.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 flex items-center gap-1.5">
+                <i class="fas fa-clock text-amber-500"></i>
+                <span>طلبات الشراكة</span>
+                <span id="badgePendingPartners" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+            </button>
+            <button onclick="showAdminTab('admissions')" id="tabBtn-admissions" class="tab-btn py-2 px-3.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 flex items-center gap-1.5">
+                <i class="fas fa-user-graduate text-emerald-600"></i>
+                <span>المتقدمون والبطاقات</span>
+            </button>
+            <button onclick="showAdminTab('partners')" id="tabBtn-partners" class="tab-btn py-2 px-3.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 flex items-center gap-1.5">
+                <i class="fas fa-handshake text-[#008b9b]"></i>
+                <span>الشراكات المعتمدة</span>
+            </button>
+            <button onclick="showAdminTab('certificates')" id="tabBtn-certificates" class="tab-btn py-2 px-3.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 flex items-center gap-1.5">
+                <i class="fas fa-award text-amber-600"></i>
+                <span>سجل الشهادات</span>
+            </button>
+            <button onclick="showAdminTab('courses')" id="tabBtn-courses" class="tab-btn py-2 px-3.5 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-700 flex items-center gap-1.5">
+                <i class="fas fa-book-open text-cyan-600"></i>
+                <span>الدورات التدريبية</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="openAddCourseModal()" class="py-2 px-3.5 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                <i class="fas fa-plus"></i>
+                <span>إضافة دورة جديدة</span>
+            </button>
+            <button onclick="openAddPartnerModal()" class="py-2 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-1.5">
+                <i class="fas fa-handshake"></i>
+                <span>إضافة شراكة مباشرة</span>
+            </button>
+            <button onclick="openIssueCertModal()" class="py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-all flex items-center gap-1.5">
+                <i class="fas fa-award"></i>
+                <span>إصدار شهادة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Admin Workspace Container -->
+    <main id="adminMain" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- TAB 1: Partner Requests -->
+        <section id="panel-partner-requests" class="admin-tab-panel space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base font-black text-[#0a2540] flex items-center gap-2">
+                            <i class="fas fa-inbox text-amber-500"></i>
+                            <span>طلبات الشراكة المؤسسية الواردة عبر الموقع</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">يمكنك قبول الطلب ليتحول مباشرة لشراكة معتمدة تظهر بالمنصة، أو رفضه.</p>
+                    </div>
+                </div>
+                <div id="partnerRequestsList" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Admissions & Student ID Cards -->
+        <section id="panel-admissions" class="admin-tab-panel hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base font-black text-[#0a2540] flex items-center gap-2">
+                            <i class="fas fa-id-card text-emerald-600"></i>
+                            <span>كشف الطلاب المتقدمين وإدارة القبول والبطاقات والشهادات</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">متابعة طلبات المتقدمين، قبول الطلاب، إصدار الشهادات الأكاديمية المعتمدة فوراً، وطباعة بطاقات الطلاب.</p>
+                    </div>
+                    <button onclick="exportAdmissionsCSV()" class="py-2 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fas fa-file-excel"></i>
+                        <span>تصدير CSV</span>
+                    </button>
+                </div>
+                <div id="admissionsTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Active Partners -->
+        <section id="panel-partners" class="admin-tab-panel hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base font-black text-[#0a2540] flex items-center gap-2">
+                            <i class="fas fa-handshake text-[#008b9b]"></i>
+                            <span>الشراكات المؤسسية المعتمدة والمعروضة</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">الشراكات المعروضة فقط تظهر للزوار في الواجهة الرئيسية واستعراض الشراكات.</p>
+                    </div>
+                    <button onclick="openAddPartnerModal()" class="py-2 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fas fa-plus"></i>
+                        <span>إضافة شراكة</span>
+                    </button>
+                </div>
+                <div id="partnersTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Certificates Registry -->
+        <section id="panel-certificates" class="admin-tab-panel hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base font-black text-[#0a2540] flex items-center gap-2">
+                            <i class="fas fa-award text-amber-500"></i>
+                            <span>سجل الشهادات المعتمدة والتحقق الإلكتروني</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">الشهادات القابلة للتحقق الفوري عبر الكاميرا أو رقم الشهادة.</p>
+                    </div>
+                    <button onclick="openIssueCertModal()" class="py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fas fa-plus"></i>
+                        <span>إصدار شهادة جديدة</span>
+                    </button>
+                </div>
+                <div id="certificatesTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: Courses -->
+        <section id="panel-courses" class="admin-tab-panel hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base font-black text-[#0a2540] flex items-center gap-2">
+                            <i class="fas fa-book-open text-[#008b9b]"></i>
+                            <span>إدارة الدورات التدريبية والإتاحة</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">يمكنك إضافة دورة جديدة هنا لتظهر فوراً في واجهة المستخدم والصفحة الرئيسية، أو تعديل وإلغاء الدورات.</p>
+                    </div>
+                    <button onclick="openAddCourseModal()" class="py-2 px-4 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                        <i class="fas fa-plus"></i>
+                        <span>إضافة دورة تدريبية جديدة</span>
+                    </button>
+                </div>
+                <div id="coursesTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Generic Modal Container -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div id="adminModalContent" class="w-full flex items-center justify-center"></div>
+    </div>
+
+    <script>
+    // LocalStorage helper utilities + Auto Cross-Device Cloud Sync Hook
+    const SYNCED_DB_KEYS = new Set([
+        'albutana_certificates',
+        'albutana_courses',
+        'albutana_partners',
+        'albutana_admissions',
+        'albutana_partner_requests',
+        'albutana_custom_instructors'
+    ]);
+    const getStore = (key, fallback = []) => {
+        try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+        catch (e) { return fallback; }
+    };
+    const setStore = (key, val, skipSync = false) => {
+        localStorage.setItem(key, JSON.stringify(val));
+        if (!skipSync && SYNCED_DB_KEYS.has(key) && window.ButanaCloudSync) {
+            window.ButanaCloudSync.schedulePush();
+        }
+    };
+
+    function updateCloudSyncBadge(status) {
+        const btn = document.getElementById('cloudSyncBtn');
+        const icon = document.getElementById('cloudSyncIcon');
+        const text = document.getElementById('cloudSyncBtnText');
+        if (!btn || !icon || !text || !status) return;
+
+        const base = 'py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm border';
+        if (status.kind === 'synced') {
+            btn.className = `${base} bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400/40 text-emerald-100`;
+            icon.className = 'fas fa-circle-check text-emerald-300';
+            text.textContent = status.message || 'متزامن ✓';
+        } else if (status.kind === 'syncing') {
+            btn.className = `${base} bg-cyan-500/20 hover:bg-cyan-500/30 border-cyan-400/40 text-cyan-100`;
+            icon.className = 'fas fa-rotate fa-spin text-cyan-300';
+            text.textContent = status.message || 'جارٍ المزامنة...';
+        } else if (status.kind === 'error') {
+            btn.className = `${base} bg-rose-500/25 hover:bg-rose-500/35 border-rose-400/40 text-rose-100`;
+            icon.className = 'fas fa-triangle-exclamation text-rose-300';
+            text.textContent = 'تعذرت المزامنة';
+        } else if (status.kind === 'local') {
+            btn.className = `${base} bg-amber-500/25 hover:bg-amber-500/35 border-amber-400/40 text-amber-100`;
+            icon.className = 'fas fa-cloud-arrow-up text-amber-300';
+            text.textContent = 'محفوظ محلياً';
+        } else {
+            btn.className = `${base} bg-white/10 hover:bg-white/20 border-white/20 text-cyan-100`;
+            icon.className = 'fas fa-cloud text-cyan-300';
+            text.textContent = 'مزامنة قاعدة البيانات';
+        }
+    }
+
+    window.addEventListener('butana:sync-status', (ev) => {
+        updateCloudSyncBadge(ev.detail);
+    });
+
+    window.addEventListener('butana:db-synced', () => {
+        try {
+            const activePanel = document.querySelector('.admin-tab-panel:not(.hidden)');
+            if (activePanel) {
+                const tabId = activePanel.id.replace('panel-', '');
+                if (tabId === 'partner-requests') renderPartnerRequests();
+                else if (tabId === 'admissions') renderAdmissions();
+                else if (tabId === 'partners') renderPartners();
+                else if (tabId === 'certificates') renderCertificates();
+                else if (tabId === 'courses') renderCourses();
+            }
+            updatePendingBadge();
+        } catch (e) {}
+    });
+
+    // Safe HTML escaping & URL normalization helpers
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function normalizeSafeUrl(url) {
+        const trimmed = String(url || '').trim();
+        if (!trimmed) return '';
+        const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+        try {
+            const parsed = new URL(withScheme);
+            return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    // Standard Universal QR Code generator (Compatible with all mobile camera scanners)
+    function renderQRCodeIntoElement(elementId, text, size = 120) {
+        const container = typeof elementId === 'string' ? document.getElementById(elementId) : elementId;
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (typeof QRCode !== 'undefined') {
+            try {
+                new QRCode(container, {
+                    text: String(text || '').trim(),
+                    width: size,
+                    height: size,
+                    colorDark: '#082138',
+                    colorLight: '#ffffff',
+                    correctLevel: typeof QRCode.CorrectLevel !== 'undefined' ? QRCode.CorrectLevel.M : 0
+                });
+                return;
+            } catch (e) {
+                console.warn('QRCode instance error:', e);
+            }
+        }
+
+        // Fallback SVG QR pattern
+        container.innerHTML = `
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#ffffff" rx="8"/>
+                <rect x="10" y="10" width="26" height="26" fill="#082138" rx="4"/>
+                <rect x="14" y="14" width="18" height="18" fill="#ffffff" rx="2"/>
+                <rect x="18" y="18" width="10" height="10" fill="#082138" rx="1"/>
+                <rect x="64" y="10" width="26" height="26" fill="#082138" rx="4"/>
+                <rect x="68" y="14" width="18" height="18" fill="#ffffff" rx="2"/>
+                <rect x="72" y="18" width="10" height="10" fill="#082138" rx="1"/>
+                <rect x="10" y="64" width="26" height="26" fill="#082138" rx="4"/>
+                <rect x="14" y="68" width="18" height="18" fill="#ffffff" rx="2"/>
+                <rect x="18" y="72" width="10" height="10" fill="#082138" rx="1"/>
+                <rect x="42" y="12" width="6" height="6" fill="#082138"/>
+                <rect x="52" y="22" width="6" height="6" fill="#082138"/>
+                <rect x="42" y="42" width="16" height="16" fill="#082138" rx="2"/>
+                <rect x="64" y="52" width="8" height="8" fill="#082138"/>
+                <rect x="76" y="64" width="14" height="14" fill="#082138"/>
+                <rect x="52" y="76" width="10" height="10" fill="#082138"/>
+            </svg>
+        `;
+    }
+
+    // Admin Tab Navigator
+    function showAdminTab(tabId) {
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+        const targetPanel = document.getElementById('panel-' + tabId);
+        const targetBtn = document.getElementById('tabBtn-' + tabId);
+
+        if (targetPanel) targetPanel.classList.remove('hidden');
+        if (targetBtn) targetBtn.classList.add('active');
+
+        if (tabId === 'partner-requests') renderPartnerRequests();
+        else if (tabId === 'admissions') renderAdmissions();
+        else if (tabId === 'partners') renderPartners();
+        else if (tabId === 'certificates') renderCertificates();
+        else if (tabId === 'courses') renderCourses();
+
+        updatePendingBadge();
+    }
+
+    function updatePendingBadge() {
+        const reqs = getStore('albutana_partner_requests');
+        const pending = reqs.filter(r => r.status === 'pending');
+        const badge = document.getElementById('badgePendingPartners');
+        if (badge) {
+            badge.textContent = pending.length;
+            badge.classList.toggle('hidden', pending.length === 0);
+        }
+    }
+
+    // Modal helpers
+    function openModal(html) {
+        const modal = document.getElementById('adminModal');
+        const content = document.getElementById('adminModalContent');
+        if (!modal || !content) return;
+        content.innerHTML = html;
+        modal.classList.remove('hidden');
+    }
+    function closeModal() {
+        if (!isAdminLoggedIn()) return;
+        const modal = document.getElementById('adminModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    // 1. Partner Requests Logic
+    function renderPartnerRequests() {
+        const container = document.getElementById('partnerRequestsList');
+        if (!container) return;
+        const reqs = getStore('albutana_partner_requests');
+        const pending = reqs.filter(r => r.status === 'pending');
+        const others = reqs.filter(r => r.status !== 'pending');
+
+        if (reqs.length === 0) {
+            container.innerHTML = `
+                <div class="py-12 text-center text-slate-400 text-xs space-y-2">
+                    <i class="fas fa-inbox text-3xl opacity-50 block"></i>
+                    <span>لا توجد طلبات شراكة واردة حالياً.</span>
+                </div>
+            `;
+            return;
+        }
+
+        const renderItem = r => {
+            const isPending = r.status === 'pending';
+            const isApproved = r.status === 'approved';
+            const statusBadge = isPending
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">معلق (بانتظار القرار)</span>'
+                : isApproved
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تمت الموافقة</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">مرفوض</span>';
+
+            return `
+                <div class="p-4 rounded-2xl border ${isPending ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50/60'} text-xs space-y-3">
+                    <div class="flex items-start justify-between gap-3 flex-wrap">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                ${statusBadge}
+                                <span class="font-mono text-[10px] text-slate-400">${r.id}</span>
+                            </div>
+                            <h3 class="text-sm font-black text-[#0a2540]">${r.name}</h3>
+                            <span class="text-[#008b9b] font-bold">${r.category}</span>
+                        </div>
+                        ${isPending ? `
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="approveRequest('${r.id}')" class="py-1.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1">
+                                <i class="fas fa-check"></i> قبول الشراكة
+                            </button>
+                            <button onclick="rejectRequest('${r.id}')" class="py-1.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center gap-1">
+                                <i class="fas fa-times"></i> رفض
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-slate-600">
+                        <div><i class="fas fa-user text-[#008b9b] ml-1"></i><strong>المسؤول:</strong> ${r.contactName || '—'}</div>
+                        <div><i class="fas fa-phone text-[#008b9b] ml-1"></i><strong>الهاتف:</strong> <span class="font-mono dir-ltr">${r.contactPhone || '—'}</span></div>
+                        <div><i class="fas fa-location-dot text-[#008b9b] ml-1"></i><strong>الموقع:</strong> ${r.location || 'السودان'}</div>
+                    </div>
+                    <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200/60 text-slate-700">
+                        <strong>نطاق التعاون:</strong> ${r.scope || '—'}
+                    </div>
+                </div>
+            `;
+        };
+
+        container.innerHTML = `
+            ${pending.length > 0 ? `
+                <div class="space-y-3 mb-6">
+                    <h3 class="text-xs font-black text-amber-800 flex items-center gap-1.5">
+                        <i class="fas fa-clock"></i> طلبات بانتظار الموافقة (${pending.length})
+                    </h3>
+                    ${pending.map(renderItem).join('')}
+                </div>
+            ` : ''}
+            ${others.length > 0 ? `
+                <div class="space-y-3 pt-4 border-t border-slate-200">
+                    <h3 class="text-xs font-black text-slate-500">الطلبات السابقة المعالجة (${others.length})</h3>
+                    ${others.map(renderItem).join('')}
+                </div>
+            ` : ''}
+        `;
+    }
+
+    function approveRequest(id) {
+        const reqs = getStore('albutana_partner_requests');
+        const req = reqs.find(r => r.id === id);
+        if (!req) return;
+        req.status = 'approved';
+        setStore('albutana_partner_requests', reqs);
+
+        const partners = getStore('albutana_partners');
+        partners.unshift({
+            id: 'partner-' + Date.now(),
+            name: req.name,
+            category: req.category,
+            scope: req.scope,
+            icon: 'fa-handshake',
+            status: 'active',
+            location: req.location || 'رفاعة'
+        });
+        setStore('albutana_partners', partners);
+        renderPartnerRequests();
+        updatePendingBadge();
+        alert('تمت الموافقة على الشراكة وإضافتها بنجاح إلى المنصة!');
+    }
+
+    function rejectRequest(id) {
+        if (!confirm('هل أنت متأكد من رفض هذا الطلب؟')) return;
+        const reqs = getStore('albutana_partner_requests');
+        const req = reqs.find(r => r.id === id);
+        if (req) {
+            req.status = 'rejected';
+            setStore('albutana_partner_requests', reqs);
+            renderPartnerRequests();
+            updatePendingBadge();
+        }
+    }
+
+    // 2. Admissions & Student ID Card
+    function renderAdmissions() {
+        const container = document.getElementById('admissionsTableContainer');
+        if (!container) return;
+        const list = getStore('albutana_admissions');
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">لا يوجد متقدمون مسجلون.</div>`;
+            return;
+        }
+
+        const certsList = getStore('albutana_certificates');
+        const rows = list.map((a, idx) => {
+            const isApproved = a.status && (a.status.includes('مقبول') || a.status.includes('معتمد'));
+            const isRejected = a.status && a.status.includes('مرفوض');
+            const isPending = !isApproved && !isRejected;
+
+            const existingCert = certsList.find(c => (c.nationalId && a.nationalId && c.nationalId === a.nationalId) || (c.studentSerial && c.studentSerial === a.serial) || (a.certSerial && c.certSerial === a.certSerial));
+
+            const statusBadge = isApproved
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تم القبول</span>'
+                : isRejected
+                    ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">مرفوض</span>'
+                    : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">قيد المراجعة</span>';
+
+            return `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors text-xs">
+                <td class="p-3">
+                    <span class="font-mono font-bold text-[#008b9b] block">${a.serial}</span>
+                </td>
+                <td class="p-3 font-bold text-[#0a2540]">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden shrink-0 border border-slate-200">
+                            ${a.photo ? `<img src="${a.photo}" class="w-full h-full object-cover">` : '<i class="fas fa-user-graduate text-slate-400 text-xs"></i>'}
+                        </div>
+                        <div>
+                            <span class="block">${a.fullName}</span>
+                            <span class="font-mono text-[10px] text-slate-400 font-normal">${a.nationalId}</span>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-3 font-mono dir-ltr text-right">${a.phone}</td>
+                <td class="p-3 text-slate-600">${a.departmentTitle || a.department || '—'}</td>
+                <td class="p-3 font-bold text-slate-700">${a.score || '—'}%</td>
+                <td class="p-3">
+                    ${statusBadge}
+                </td>
+                <td class="p-3">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        ${isPending ? `
+                            <button onclick="approveAdmission('${a.serial}')" class="py-1 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm" title="قبول الطلب">
+                                <i class="fas fa-check"></i> قبول
+                            </button>
+                            <button onclick="rejectAdmission('${a.serial}')" class="py-1 px-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm" title="رفض الطلب">
+                                <i class="fas fa-times"></i> رفض
+                            </button>
+                        ` : isApproved ? `
+                            ${existingCert ? `
+                                <button onclick="viewStudentCertificateBySerial('${a.serial}')" class="py-1 px-2.5 rounded-lg bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-[11px] flex items-center gap-1 shadow-sm" title="عرض وطباعة الشهادة الصادرة">
+                                    <i class="fas fa-graduation-cap"></i> <span>عرض الشهادة</span>
+                                </button>
+                            ` : `
+                                <button onclick="issueCertificateForStudent('${a.serial}')" class="py-1 px-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm" title="إصدار شهادة معتمدة للطالب المقبول">
+                                    <i class="fas fa-award"></i> <span>إصدار شهادة</span>
+                                </button>
+                            `}
+                            <button onclick="rejectAdmission('${a.serial}')" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-[10px] font-bold" title="إلغاء القبول">
+                                رفض
+                            </button>
+                        ` : `
+                            <button onclick="approveAdmission('${a.serial}')" class="py-1 px-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 text-[10px] font-bold" title="إعادة قبول">
+                                قبول
+                            </button>
+                        `}
+                        <button onclick='openStudentCardModal(${JSON.stringify(a).replace(/'/g, "\\'")})' class="py-1 px-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] flex items-center gap-1" title="عرض وطباعة بطاقة الطالب">
+                            <i class="fas fa-id-card"></i>
+                            <span>بطاقة الطالب</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            `;
+        }).join('');
+
+        container.innerHTML = `
+            <table class="w-full text-start">
+                <thead class="bg-slate-50 text-[11px] font-bold text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">رقم الطلب</th>
+                        <th class="p-3">اسم الطالب / الهوية</th>
+                        <th class="p-3">الهاتف</th>
+                        <th class="p-3">القسم</th>
+                        <th class="p-3">النسبة</th>
+                        <th class="p-3">الحالة</th>
+                        <th class="p-3">القرار والبطاقة والشهادة</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function approveAdmission(serial) {
+        const list = getStore('albutana_admissions');
+        const student = list.find(s => s.serial === serial);
+        if (!student) return;
+        student.status = 'مقبول رسمياً — معتمد بمركز البطانة برفاعة';
+        setStore('albutana_admissions', list);
+        renderAdmissions();
+        alert(`تم قبول طلب الطالب: ${student.fullName}\nيمكنك الآن إصدار شهادة معتمدة له مباشرة بالضغط على زر "إصدار شهادة".`);
+    }
+
+    function rejectAdmission(serial) {
+        if (!confirm('هل أنت متأكد من رفض طلب هذا الطالب؟')) return;
+        const list = getStore('albutana_admissions');
+        const student = list.find(s => s.serial === serial);
+        if (!student) return;
+        student.status = 'مرفوض — لم يستوفِ الشروط';
+        setStore('albutana_admissions', list);
+        renderAdmissions();
+    }
+
+    // إصدار شهادة معتمدة للطالب المقبول وعرضها فوراً
+    function issueCertificateForStudent(serial) {
+        const list = getStore('albutana_admissions');
+        const student = list.find(s => s.serial === serial);
+        if (!student) {
+            alert('لم يتم العثور على بيانات الطالب!');
+            return;
+        }
+
+        // التأكد من حالة القبول
+        if (!student.status || !student.status.includes('مقبول')) {
+            student.status = 'مقبول رسمياً — معتمد بمركز البطانة برفاعة';
+        }
+
+        const certs = getStore('albutana_certificates');
+        let cert = certs.find(c => (c.nationalId && student.nationalId && c.nationalId === student.nationalId) || (c.studentSerial && c.studentSerial === student.serial) || (student.certSerial && c.certSerial === student.certSerial));
+
+        if (!cert) {
+            const certSerial = '2026' + Math.floor(100000 + Math.random() * 900000);
+            cert = {
+                certSerial: certSerial,
+                studentName: student.fullName,
+                nationalId: student.nationalId,
+                courseName: student.departmentTitle || student.department || 'علوم الحاسوب والذكاء الاصطناعي',
+                grade: student.score ? `ممتاز (${student.score}%)` : 'ممتاز (95%)',
+                hours: '120 ساعة أكاديمية معتمدة',
+                completionDate: new Date().toISOString().slice(0, 10),
+                instructor: 'د. أبوذر حسين إبراهيم',
+                deanSignature: 'أمانة الشؤون العلمية — رفاعة',
+                status: 'معتمدة وسارية',
+                studentSerial: student.serial,
+                city: student.city || 'رفاعة'
+            };
+            certs.unshift(cert);
+            setStore('albutana_certificates', certs);
+            student.certSerial = certSerial;
+            student.certIssued = true;
+            setStore('albutana_admissions', list);
+            renderAdmissions();
+            if (typeof renderCertificates === 'function') renderCertificates();
+        }
+
+        // عرض الشهادة فوراً بعد إصدارها
+        viewStudentCertificate(cert);
+    }
+
+    function viewStudentCertificateBySerial(serial) {
+        const certs = getStore('albutana_certificates');
+        const list = getStore('albutana_admissions');
+        const student = list.find(s => s.serial === serial);
+        let cert = certs.find(c => (student && c.nationalId && student.nationalId && c.nationalId === student.nationalId) || (c.studentSerial && c.studentSerial === serial) || (student && student.certSerial && c.certSerial === student.certSerial));
+        if (!cert && student) {
+            issueCertificateForStudent(serial);
+            return;
+        }
+        if (cert) {
+            viewStudentCertificate(cert);
+        }
+    }
+
+    // رابط التحقق الموحد الديناميكي (يتوافق تلقائياً مع رابط GitHub Pages)
+    const UNIFIED_CERT_VERIFY_URL = (window.ButanaCloudSync && typeof window.ButanaCloudSync.getUnifiedVerifyUrl === 'function')
+        ? window.ButanaCloudSync.getUnifiedVerifyUrl()
+        : 'index.html#verify';
+
+    function buildCertCornerSvg(posClass) {
+        return `<svg class="butana-cert-corner ${posClass}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L84 0 A84 84 0 0 1 0 84 Z" fill="#0d335c"/>
+            <path d="M0 0 L66 0 A66 66 0 0 1 0 66 Z" fill="#d3a936"/>
+            <path d="M0 0 L48 0 A48 48 0 0 1 0 48 Z" fill="#107c7e"/>
+            <path d="M0 0 L28 0 A28 28 0 0 1 0 28 Z" fill="#a32933"/>
+        </svg>`;
+    }
+
+    function formatCertDateForTemplate(rawDate) {
+        const val = String(rawDate || '').trim();
+        if (!val) return '2026 / .... / ....';
+        const m = val.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+        if (m) return `${m[1]} / ${m[2].padStart(2, '0')} / ${m[3].padStart(2, '0')}`;
+        return val;
+    }
+
+    function formatCertHoursForTemplate(rawHours) {
+        const val = String(rawHours || '').trim();
+        if (!val) return '(6 ساعات)';
+        if (val.startsWith('(') && val.endsWith(')')) return val;
+        return `(${val})`;
+    }
+
+    function buildOfficialCertificateHTML(cert, qrElementId) {
+        const safeInstructorUrl = normalizeSafeUrl(cert.instructorUrl);
+        const safeSerial = escapeHtml(cert.certSerial || 'ABT-2026-AI-001');
+        const safeStudent = escapeHtml(cert.studentName || '');
+        const safeCourse = escapeHtml(cert.courseName || 'استخدام أدوات الذكاء الاصطناعي في الهواتف الذكية');
+        const safeInstructor = escapeHtml(cert.instructor || 'د. أبوذر حسين إبراهيم');
+        const safeDirector = escapeHtml(cert.directorName || 'د. أحمد الصديق أحمد');
+        const safeLicense = escapeHtml(cert.licenseNo || '');
+        const safeHours = escapeHtml(formatCertHoursForTemplate(cert.hours));
+        const safeDate = escapeHtml(formatCertDateForTemplate(cert.completionDate));
+        const safeOrgText = escapeHtml(cert.orgText || 'التي قدمتها كلية علوم الإدارة والاقتصاد جامعة البطانة بالتعاون مع مركز البطانة للتدريب.');
+
+        return `
+            <div class="butana-cert-sheet">
+                <div class="butana-cert-gold-rim">
+                    <div class="butana-cert-teal-band">
+                        <div class="butana-cert-top-ornament" aria-hidden="true">
+                            <span class="orn-dot"></span>
+                            <span class="orn-dot"></span>
+                            <span class="orn-diamond"></span>
+                            <span class="orn-dot"></span>
+                            <span class="orn-dot"></span>
+                        </div>
+                        <div class="butana-cert-inner-white">
+                            ${buildCertCornerSvg('butana-cert-corner-tl')}
+                            ${buildCertCornerSvg('butana-cert-corner-tr')}
+                            ${buildCertCornerSvg('butana-cert-corner-bl')}
+                            ${buildCertCornerSvg('butana-cert-corner-br')}
+
+                            <div class="butana-cert-inner-gold">
+                                <div class="butana-cert-inner-navy">
+                                    <!-- Watermark -->
+                                    <div class="butana-cert-watermark" aria-hidden="true">
+                                        <div class="butana-cert-watermark-circle">
+                                            <img src="assets/images/logo.png" alt="">
+                                        </div>
+                                    </div>
+
+                                    <!-- Header -->
+                                    <div class="butana-cert-content butana-cert-header">
+                                        <div class="butana-cert-logo-box">
+                                            <img src="assets/images/logo.png" alt="شعار مركز البطانة">
+                                        </div>
+                                        <div class="butana-cert-header-center">
+                                            <h2 class="butana-cert-org-ar">مركز البطانة للتدريب</h2>
+                                            <span class="butana-cert-org-en">Al-Butana Training Center</span>
+                                            <div class="butana-cert-meta-row">
+                                                <span>رقم الرخصة: <span class="butana-cert-license-dots">${safeLicense}</span></span>
+                                                <span class="butana-cert-meta-sep">|</span>
+                                                <span>الرقم التسلسلي: <span class="butana-cert-serial-val">${safeSerial}</span></span>
+                                            </div>
+                                        </div>
+                                        <div class="butana-cert-logo-box">
+                                            <img src="assets/images/logo.png" alt="شعار مركز البطانة">
+                                        </div>
+                                    </div>
+
+                                    <!-- Title & Divider -->
+                                    <div class="butana-cert-content butana-cert-title-wrap">
+                                        <h3 class="butana-cert-title">شهادة حضور</h3>
+                                        <div class="butana-cert-divider"></div>
+                                    </div>
+
+                                    <!-- Body -->
+                                    <div class="butana-cert-content butana-cert-body">
+                                        <span class="butana-cert-subtitle">دورة تدريبية</span>
+                                        <p class="butana-cert-intro">يشهد مركز البطانة للتدريب بأن الطالب/ة</p>
+                                        <div class="butana-cert-student-line">
+                                            <span class="butana-cert-student-name">${safeStudent}</span>
+                                        </div>
+                                        <p class="butana-cert-paragraph">
+                                            قد حضر الدورة التدريبية في <span class="butana-cert-course-highlight">${safeCourse}</span> لمدة <span class="butana-cert-hours-highlight">${safeHours}</span><br>
+                                            ${safeOrgText}<br>
+                                            وتقديراً لجهده ومشاركته أعطيت له هذه الشهادة، ونتمنى له دوام التوفيق والنجاح.
+                                        </p>
+                                        <div class="butana-cert-date-row">
+                                            <span>التاريخ: </span>
+                                            <span class="butana-cert-date-val">${safeDate}</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Footer: Director (Right), Unified QR (Center), Instructor (Left) -->
+                                    <div class="butana-cert-content butana-cert-footer">
+                                        <div class="butana-cert-sign-col">
+                                            <span class="butana-cert-sign-role">مدير المركز</span>
+                                            <strong class="butana-cert-sign-name">${safeDirector}</strong>
+                                            <div class="butana-cert-seal-wrap">
+                                                <img src="assets/images/logo.png" alt="" class="butana-cert-seal-img">
+                                            </div>
+                                            <div class="butana-cert-signature-line">
+                                                <span>التوقيع:</span>
+                                                <span class="butana-cert-sig-dots"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="butana-cert-qr-col">
+                                            <div id="${qrElementId}" class="butana-cert-qr-box"></div>
+                                            <span class="butana-cert-qr-caption">للتحقق من صحة الشهادة امسح الرمز</span>
+                                            <a href="${UNIFIED_CERT_VERIFY_URL}" target="_blank" rel="noopener noreferrer" class="butana-cert-qr-url">${UNIFIED_CERT_VERIFY_URL}</a>
+                                        </div>
+
+                                        <div class="butana-cert-sign-col">
+                                            <span class="butana-cert-sign-role">المدرب</span>
+                                            <strong class="butana-cert-sign-name">${safeInstructor}</strong>
+                                            ${safeInstructorUrl ? `
+                                                <a href="${escapeHtml(safeInstructorUrl)}" target="_blank" rel="noopener noreferrer" class="butana-cert-sign-url no-print">
+                                                    <i class="fas fa-globe"></i>
+                                                    <span>${escapeHtml(cert.instructorUrl)}</span>
+                                                </a>
+                                            ` : ''}
+                                            <div class="butana-cert-seal-wrap">
+                                                <img src="assets/images/logo.png" alt="" class="butana-cert-seal-img">
+                                            </div>
+                                            <div class="butana-cert-signature-line">
+                                                <span>التوقيع:</span>
+                                                <span class="butana-cert-sig-dots"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // عرض وتصدير الشهادة المعتمدة في نافذة منبثقة مطابقة تماماً لنموذج الصورة المرفقة
+    function viewStudentCertificate(cert) {
+        const waText = encodeURIComponent(`تم إصدار الشهادة رقم ${cert.certSerial || ''} للطالب ${cert.studentName || ''}\nللتحقق: ${UNIFIED_CERT_VERIFY_URL}`);
+
+        const html = `
+            <div class="butana-cert-modal print-area">
+                <button onclick="closeModal()" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center no-print z-20 shadow-sm border border-slate-200" title="خروج">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+
+                ${buildOfficialCertificateHTML(cert, 'adminCertQRBox')}
+
+                <!-- Print & Share Actions -->
+                <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2.5 no-print">
+                    <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-[#082138] hover:bg-slate-800 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                        <i class="fas fa-print"></i>
+                        <span>طباعة الشهادة الرسمية</span>
+                    </button>
+                    <a href="https://wa.me/249917029294?text=${waText}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>مشاركة عبر واتساب</span>
+                    </a>
+                    <button onclick="closeModal()" class="py-2.5 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>خروج من الشهادة</span>
+                    </button>
+                </div>
+            </div>
+        `;
+        openModal(html);
+        setTimeout(() => {
+            renderQRCodeIntoElement('adminCertQRBox', UNIFIED_CERT_VERIFY_URL, 160);
+        }, 80);
+    }
+
+    // بطاقة الطالب الجامعية المعتمدة (بدون كود QR وبدون رقم الشهادة)
+    function openStudentCardModal(app) {
+        const photoHtml = app.photo
+            ? `<img src="${app.photo}" class="w-full h-full object-cover">`
+            : `<div class="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100"><i class="fas fa-user-graduate text-3xl"></i></div>`;
+
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full text-start relative border-2 border-[#082138] shadow-2xl">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200 transition-colors no-print">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <h3 class="text-base font-black text-[#0a2540] mb-4 flex items-center gap-2 no-print">
+                    <i class="fas fa-id-card text-emerald-600"></i>
+                    <span>بطاقة الطالب الجامعية المعتمدة</span>
+                </h3>
+
+                <!-- Actual Card Frame -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-[#082138] to-[#0c2e4e] text-white space-y-4 shadow-xl border border-cyan-800">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <div class="flex items-center gap-3">
+                            <img src="assets/images/logo.png" alt="شعار" class="w-12 h-12 object-contain">
+                            <div>
+                                <h4 class="text-xs font-black text-white">مركز البطانة للعلوم والتكنولوجيا</h4>
+                                <span class="text-[10px] text-cyan-300">مدينة رفاعة — ولاية الجزيرة — السودان</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
+                            عضوية سارية 2026
+                        </span>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-24 h-28 rounded-2xl border-2 border-cyan-400/50 overflow-hidden shrink-0 shadow-md">
+                            ${photoHtml}
+                        </div>
+                        <div class="flex-1 space-y-1 text-xs">
+                            <span class="text-[10px] text-cyan-300 font-bold block">الاسم الرباعي:</span>
+                            <strong class="text-sm font-black text-white block">${app.fullName}</strong>
+                            <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] text-slate-300">
+                                <div><span class="text-slate-400">الرقم الوطني:</span> <span class="font-mono">${app.nationalId}</span></div>
+                                <div><span class="text-slate-400">الهاتف:</span> <span class="font-mono dir-ltr">${app.phone}</span></div>
+                                <div class="col-span-2"><span class="text-slate-400">القسم:</span> <span class="text-cyan-200 font-bold">${app.departmentTitle || app.department || '—'}</span></div>
+                                <div><span class="text-slate-400">الدرجة:</span> ${app.degree || 'دبلوم'}</div>
+                                <div><span class="text-slate-400">المدينة:</span> ${app.city || 'رفاعة'}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                        <div>
+                            <span class="text-[9px] text-slate-400 block">رقم القيد الأكاديمي:</span>
+                            <span class="font-mono text-cyan-300 font-black text-sm">${app.serial}</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
+                                بطاقة جامعية معتمدة
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-2 no-print">
+                    <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-[#082138] hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fas fa-print"></i> طباعة البطاقة الرسمية
+                    </button>
+                    <button onclick="closeModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        `;
+
+        openModal(html);
+    }
+
+    // 3. Active Partners Table
+    function renderPartners() {
+        const container = document.getElementById('partnersTableContainer');
+        if (!container) return;
+        const partners = getStore('albutana_partners');
+
+        if (partners.length === 0) {
+            container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">لا توجد شراكات مضافة حالياً.</div>`;
+            return;
+        }
+
+        const rows = partners.map(p => `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors text-xs">
+                <td class="p-3 font-bold text-[#0a2540] flex items-center gap-2">
+                    <i class="fas ${p.icon || 'fa-handshake'} text-[#008b9b]"></i>
+                    <span>${p.name}</span>
+                </td>
+                <td class="p-3 font-semibold text-slate-600">${p.category}</td>
+                <td class="p-3 text-slate-500 max-w-xs truncate">${p.scope}</td>
+                <td class="p-3">
+                    <button onclick="togglePartnerStatus('${p.id}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                        ${p.status === 'active' ? 'معروض بالرئيسية' : 'مخفي'}
+                    </button>
+                </td>
+                <td class="p-3">
+                    <button onclick="deletePartnerItem('${p.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="حذف">
+                        <i class="fas fa-trash text-xs"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+
+        container.innerHTML = `
+            <table class="w-full text-start">
+                <thead class="bg-slate-50 text-[11px] font-bold text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">اسم المؤسسة الشريكة</th>
+                        <th class="p-3">نوع الشراكة</th>
+                        <th class="p-3">مجال التعاون</th>
+                        <th class="p-3">الحالة</th>
+                        <th class="p-3">حذف</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function togglePartnerStatus(id) {
+        const partners = getStore('albutana_partners');
+        const p = partners.find(item => item.id === id);
+        if (p) {
+            p.status = p.status === 'active' ? 'hidden' : 'active';
+            setStore('albutana_partners', partners);
+            renderPartners();
+        }
+    }
+
+    function deletePartnerItem(id) {
+        if (!confirm('هل أنت متأكد من حذف هذه الشراكة؟')) return;
+        const partners = getStore('albutana_partners').filter(p => p.id !== id);
+        setStore('albutana_partners', partners);
+        renderPartners();
+    }
+
+    function openAddPartnerModal() {
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-start relative border border-slate-200 shadow-2xl">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="text-base font-black text-[#0a2540] mb-4 flex items-center gap-2">
+                    <i class="fas fa-handshake text-[#008b9b]"></i>
+                    <span>إضافة شراكة جديدة مباشرة</span>
+                </h3>
+                <form id="directAddPartnerForm" onsubmit="saveDirectPartner(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المؤسسة الشريكة *</label>
+                        <input id="directPartnerName" type="text" required placeholder="مثال: وزارة التربية والتعليم..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">نوع وتصنيف الشراكة *</label>
+                        <input id="directPartnerCategory" type="text" required placeholder="مثال: قطاع حكومي، أكاديمي..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">مجال التعاون *</label>
+                        <textarea id="directPartnerScope" rows="2" required placeholder="مثال: التدريب الصيفي، الاعتماد الأكاديمي..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none"></textarea>
+                    </div>
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="py-2 px-4 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+                        <button type="submit" class="py-2 px-5 rounded-xl bg-[#008b9b] text-white text-xs font-bold">حفظ الشراكة</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function saveDirectPartner(e) {
+        e.preventDefault();
+        const name = document.getElementById('directPartnerName').value.trim();
+        const category = document.getElementById('directPartnerCategory').value.trim();
+        const scope = document.getElementById('directPartnerScope').value.trim();
+
+        const partners = getStore('albutana_partners');
+        partners.unshift({
+            id: 'partner-' + Date.now(),
+            name,
+            category,
+            scope,
+            icon: 'fa-handshake',
+            status: 'active',
+            location: 'رفاعة والسودان'
+        });
+        setStore('albutana_partners', partners);
+        closeModal();
+        renderPartners();
+        alert('تمت إضافة الشراكة بنجاح!');
+    }
+
+    // 4. Certificates Table (5 core fields)
+    function renderCertificates() {
+        const container = document.getElementById('certificatesTableContainer');
+        if (!container) return;
+        const certs = getStore('albutana_certificates');
+
+        if (certs.length === 0) {
+            container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">لا توجد شهادات مسجلة.</div>`;
+            return;
+        }
+
+        const rows = certs.map((c, idx) => `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors text-xs">
+                <td class="p-3 font-bold text-[#0a2540]">${escapeHtml(c.studentName || '—')}</td>
+                <td class="p-3 font-semibold text-slate-700 dir-ltr text-start">${escapeHtml(c.studentNameEn || '—')}</td>
+                <td class="p-3">${escapeHtml(c.courseName || '—')}</td>
+                <td class="p-3 font-mono font-bold text-[#008b9b] dir-ltr text-start">${escapeHtml(c.certSerial || '—')}</td>
+                <td class="p-3">${escapeHtml(c.instructor || '—')}</td>
+                <td class="p-3">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button onclick="viewCertificateByIndex(${idx})" class="py-1 px-2.5 rounded-lg bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-[10px] flex items-center gap-1 shadow-sm" title="عرض بيانات الطالب المسجلة">
+                            <i class="fas fa-eye"></i> <span>عرض البيانات</span>
+                        </button>
+                        <button onclick="openEditCertModal(${idx})" class="py-1 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold text-[10px] flex items-center gap-1 shadow-sm" title="تعديل بيانات الشهادة">
+                            <i class="fas fa-pen-to-square"></i> <span>تعديل</span>
+                        </button>
+                        <button onclick="deleteCertificateByIndex(${idx})" class="py-1 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[10px] flex items-center gap-1 shadow-sm" title="حذف السجل">
+                            <i class="fas fa-trash"></i> <span>حذف</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        container.innerHTML = `
+            <table class="w-full text-start">
+                <thead class="bg-slate-50 text-[11px] font-bold text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">اسم المتدرب</th>
+                        <th class="p-3">اسم المتدرب باللغة الإنجليزية</th>
+                        <th class="p-3">اسم الدورة</th>
+                        <th class="p-3">رقم الشهادة</th>
+                        <th class="p-3">اسم المدرب</th>
+                        <th class="p-3">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function viewCertDataCard(cert) {
+        const html = `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-lg w-full text-start relative border-2 border-emerald-500 shadow-2xl space-y-4">
+                <button onclick="closeModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center border border-slate-200">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+                <div class="p-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-2 mt-6">
+                    <i class="fas fa-circle-check text-base"></i>
+                    <span>بيانات الطالب المسجل للتحقق الإلكتروني</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-slate-500 font-bold text-xs">اسم المتدرب:</span>
+                        <strong class="text-[#0a2540] font-black">${escapeHtml(cert.studentName || '—')}</strong>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-slate-500 font-bold text-xs">اسم المتدرب باللغة الإنجليزية:</span>
+                        <strong class="text-[#0a2540] font-black dir-ltr text-start">${escapeHtml(cert.studentNameEn || '—')}</strong>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-slate-500 font-bold text-xs">اسم الدورة:</span>
+                        <strong class="text-[#008b9b] font-black">${escapeHtml(cert.courseName || '—')}</strong>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-slate-500 font-bold text-xs">رقم الشهادة:</span>
+                        <strong class="text-[#0a2540] font-mono font-black dir-ltr text-start">${escapeHtml(cert.certSerial || '—')}</strong>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-slate-500 font-bold text-xs">اسم المدرب:</span>
+                        <strong class="text-[#0a2540] font-black">${escapeHtml(cert.instructor || '—')}</strong>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeModal()" class="py-2 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">إغلاق</button>
+                </div>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function viewCertificateByIndex(index) {
+        const certs = getStore('albutana_certificates');
+        if (certs[index]) {
+            viewCertDataCard(certs[index]);
+        }
+    }
+
+    function deleteCertificateByIndex(index) {
+        const certs = getStore('albutana_certificates');
+        const cert = certs[index];
+        if (!cert) return;
+        if (!confirm(`هل أنت متأكد من حذف بيانات الشهادة رقم "${cert.certSerial || ''}"؟`)) return;
+        certs.splice(index, 1);
+        setStore('albutana_certificates', certs);
+        renderCertificates();
+    }
+
+    function openEditCertModal(index) {
+        const certs = getStore('albutana_certificates');
+        const cert = certs[index];
+        if (!cert) return;
+
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-start relative border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="text-base font-black text-[#0a2540] mb-4 flex items-center gap-2">
+                    <i class="fas fa-pen-to-square text-amber-500"></i>
+                    <span>تعديل بيانات الشهادة</span>
+                </h3>
+                <form onsubmit="saveEditedCertificate(event, ${index})" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المتدرب</label>
+                        <input id="editCertStudName" type="text" required value="${escapeHtml(cert.studentName || '')}" placeholder="اسم المتدرب..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المتدرب باللغة الإنجليزية</label>
+                        <input id="editCertStudNameEn" type="text" required value="${escapeHtml(cert.studentNameEn || '')}" placeholder="Trainee Name in English..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none dir-ltr text-start">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم الدورة</label>
+                        <input id="editCertCourseTitle" type="text" required value="${escapeHtml(cert.courseName || '')}" placeholder="اسم الدورة..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">رقم الشهادة</label>
+                        <input id="editCertSerialInput" type="text" required value="${escapeHtml(cert.certSerial || '')}" placeholder="مثال: BST-2026/001#A" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none dir-ltr text-start font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المدرب</label>
+                        <input id="editCertInstructorInput" type="text" required value="${escapeHtml(cert.instructor || '')}" placeholder="اسم المدرب..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="py-2 px-4 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+                        <button type="submit" class="py-2 px-5 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-bold">حفظ التعديلات</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function saveEditedCertificate(e, index) {
+        e.preventDefault();
+        const certs = getStore('albutana_certificates');
+        const cert = certs[index];
+        if (!cert) return;
+
+        const newStudentName = document.getElementById('editCertStudName').value.trim();
+        const newStudentNameEn = document.getElementById('editCertStudNameEn').value.trim();
+        const newCourseName = document.getElementById('editCertCourseTitle').value.trim();
+        const newCertSerial = document.getElementById('editCertSerialInput').value.trim();
+        const newInstructor = document.getElementById('editCertInstructorInput').value.trim();
+
+        if (!newStudentName || !newStudentNameEn || !newCourseName || !newCertSerial || !newInstructor) {
+            alert('الرجاء تعبئة جميع الحقول الخمسة المطلوبة.');
+            return;
+        }
+
+        const oldCertSerial = cert.certSerial;
+        cert.studentName = newStudentName;
+        cert.studentNameEn = newStudentNameEn;
+        cert.courseName = newCourseName;
+        cert.certSerial = newCertSerial;
+        cert.instructor = newInstructor;
+        setStore('albutana_certificates', certs);
+
+        // Keep linked admission record in sync if one references this certificate
+        const admissions = getStore('albutana_admissions');
+        let admUpdated = false;
+        admissions.forEach(a => {
+            if ((oldCertSerial && a.certSerial === oldCertSerial) || (cert.studentSerial && a.serial === cert.studentSerial)) {
+                a.certSerial = newCertSerial;
+                admUpdated = true;
+            }
+        });
+        if (admUpdated) {
+            setStore('albutana_admissions', admissions);
+        }
+
+        closeModal();
+        renderCertificates();
+        if (typeof renderAdmissions === 'function' && admUpdated) {
+            renderAdmissions();
+        }
+        alert('تم تحديث بيانات الشهادة بنجاح!');
+    }
+
+    const CUSTOM_INSTRUCTORS_KEY = 'albutana_custom_instructors';
+
+    function getAvailableInstructors() {
+        const names = [];
+        const addUnique = (raw) => {
+            const name = String(raw || '').trim();
+            if (name && !names.includes(name)) names.push(name);
+        };
+        if (typeof CENTER_DATA !== 'undefined' && Array.isArray(CENTER_DATA.faculty)) {
+            CENTER_DATA.faculty.forEach(f => addUnique(f && f.name));
+        }
+        const courses = getStore('albutana_courses');
+        if (Array.isArray(courses)) {
+            courses.forEach(c => addUnique(c && c.instructorName));
+        }
+        const custom = getStore(CUSTOM_INSTRUCTORS_KEY);
+        if (Array.isArray(custom)) {
+            custom.forEach(addUnique);
+        }
+        return names;
+    }
+
+    function saveCustomInstructor(name) {
+        const trimmed = String(name || '').trim();
+        if (!trimmed) return;
+        const custom = getStore(CUSTOM_INSTRUCTORS_KEY);
+        if (!custom.includes(trimmed)) {
+            custom.push(trimmed);
+            setStore(CUSTOM_INSTRUCTORS_KEY, custom);
+        }
+    }
+
+    function toggleManualInstructorInput(selectEl) {
+        const wrap = document.getElementById('certInstructorManualWrap');
+        const input = document.getElementById('certInstructorManualInput');
+        if (!wrap || !input) return;
+        const isManual = selectEl.value === '__manual__';
+        wrap.classList.toggle('hidden', !isManual);
+        input.required = isManual;
+        if (isManual) input.focus();
+        else input.value = '';
+    }
+
+    function openIssueCertModal() {
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-start relative border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="text-base font-black text-[#0a2540] mb-4 flex items-center gap-2">
+                    <i class="fas fa-award text-amber-500"></i>
+                    <span>إصدار شهادة</span>
+                </h3>
+                <form onsubmit="saveDirectCertificate(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المتدرب</label>
+                        <input id="certStudName" type="text" required placeholder="اسم المتدرب..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المتدرب باللغة الإنجليزية</label>
+                        <input id="certStudNameEn" type="text" required placeholder="Trainee Name in English..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none dir-ltr text-start">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم الدورة</label>
+                        <input id="certCourseTitle" type="text" required placeholder="اسم الدورة..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">رقم الشهادة</label>
+                        <input id="certSerialInput" type="text" required placeholder="مثال: BST-2026/001#A" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none dir-ltr text-start font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المدرب</label>
+                        <input id="certInstructorInput" type="text" required placeholder="اسم المدرب..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="py-2 px-4 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+                        <button type="submit" class="py-2 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">اعتماد وحفظ</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function saveDirectCertificate(e) {
+        e.preventDefault();
+        const studentName = document.getElementById('certStudName').value.trim();
+        const studentNameEn = document.getElementById('certStudNameEn').value.trim();
+        const courseName = document.getElementById('certCourseTitle').value.trim();
+        const certSerial = document.getElementById('certSerialInput').value.trim();
+        const instructor = document.getElementById('certInstructorInput').value.trim();
+
+        if (!studentName || !studentNameEn || !courseName || !certSerial || !instructor) {
+            alert('الرجاء تعبئة جميع الحقول الخمسة المطلوبة.');
+            return;
+        }
+
+        const certs = getStore('albutana_certificates');
+        certs.unshift({
+            studentName,
+            studentNameEn,
+            courseName,
+            certSerial,
+            instructor
+        });
+        setStore('albutana_certificates', certs);
+        closeModal();
+        renderCertificates();
+        const syncNote = (window.ButanaCloudSync && window.ButanaCloudSync.canAutoPush())
+            ? '\nجارٍ المزامنة تلقائياً لجميع الأجهزة...'
+            : '\nملاحظة: اضغط زر "مزامنة قاعدة البيانات" أعلى الصفحة لتصدير أو ربط GitHub حتى تظهر على جميع الأجهزة.';
+        alert('تم حفظ بيانات الشهادة بنجاح برقم: ' + certSerial + syncNote);
+    }
+
+    // 5. Courses Table
+    function renderCourses() {
+        const container = document.getElementById('coursesTableContainer');
+        if (!container) return;
+        const courses = getStore('albutana_courses');
+
+        if (courses.length === 0) {
+            container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">لا توجد دورات مسجلة.</div>`;
+            return;
+        }
+
+        const rows = courses.map(c => `
+            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors text-xs">
+                <td class="p-3 font-bold text-[#0a2540]">${c.title}</td>
+                <td class="p-3 font-semibold text-slate-600">${c.instructorName}</td>
+                <td class="p-3 font-mono text-[11px]">${c.startDate || '—'} إلى ${c.endDate || '—'}</td>
+                <td class="p-3 text-[11px]">${c.scheduleTime || 'الفترة المسائية'}</td>
+                <td class="p-3">
+                    <button onclick="toggleCourseAvailable('${c.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${c.available !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${c.available !== false ? 'متوفر للتسجيل' : 'غير متوفر'}
+                    </button>
+                </td>
+                <td class="p-3">
+                    <button onclick="deleteCourse('${c.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="حذف الدورة">
+                        <i class="fas fa-trash text-xs"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+
+        container.innerHTML = `
+            <table class="w-full text-start">
+                <thead class="bg-slate-50 text-[11px] font-bold text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">اسم الدورة</th>
+                        <th class="p-3">أستاذ الدورة</th>
+                        <th class="p-3">فترة الانعقاد</th>
+                        <th class="p-3">المواعيد</th>
+                        <th class="p-3">الإتاحة (اضغط للتغيير)</th>
+                        <th class="p-3">حذف</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function toggleCourseAvailable(id) {
+        const courses = getStore('albutana_courses');
+        const c = courses.find(item => item.id === id);
+        if (c) {
+            c.available = !(c.available !== false);
+            setStore('albutana_courses', courses);
+            renderCourses();
+        }
+    }
+
+    function deleteCourse(id) {
+        if (!confirm('هل أنت متأكد من حذف هذه الدورة من المنصة بالكامل؟')) return;
+        const courses = getStore('albutana_courses').filter(item => item.id !== id);
+        setStore('albutana_courses', courses);
+        renderCourses();
+    }
+
+    function openAddCourseModal() {
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-xl w-full text-start relative border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 class="text-base font-black text-[#0a2540] mb-4 flex items-center gap-2">
+                    <i class="fas fa-book-open text-[#008b9b]"></i>
+                    <span>إضافة دورة تدريبية جديدة إلى المنصة</span>
+                </h3>
+                <form onsubmit="saveDirectCourse(event)" class="space-y-3.5 text-xs">
+                    <div>
+                        <label class="block font-bold text-[#0a2540] mb-1">اسم الدورة التدريبية *</label>
+                        <input id="newCourseTitle" type="text" required placeholder="مثال: هندسة الذكاء الاصطناعي وتطبيقاته..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">اسم مقدم / أستاذ الدورة *</label>
+                            <input id="newCourseInstructor" type="text" required placeholder="د. الاسم الرباعي..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">التصنيف / المسار *</label>
+                            <input id="newCourseCategory" type="text" required placeholder="حاسوب، قانون، أمن سيبراني..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0a2540] mb-1">صورة مقدم الدورة (اختياري)</label>
+                        <div class="flex items-center gap-3">
+                            <div id="newCoursePhotoPreview" class="w-14 h-14 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+                                <i class="fas fa-user-tie text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <input type="file" id="newCoursePhotoInput" accept="image/*" class="w-full text-xs" onchange="previewNewCoursePhoto(this)">
+                                <p class="text-[10px] text-slate-400 mt-0.5">ستظهر الصورة الخاصة بمقدم الدورة في كرت الدورة والصفحة الرئيسية</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-[#0a2540] mb-1">نبذة عن السيرة الذاتية للمدرب</label>
+                        <textarea id="newCourseBio" rows="2" placeholder="المؤهل العلمي وسنوات الخبرة..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">تاريخ بداية الدورة</label>
+                            <input id="newCourseStart" type="date" value="2026-11-25" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none dir-ltr text-start">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">تاريخ نهاية الدورة</label>
+                            <input id="newCourseEnd" type="date" value="2026-12-30" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none dir-ltr text-start">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">المواعيد والأيام</label>
+                            <input id="newCourseTime" type="text" value="السبت إلى الأربعاء (5:00 م - 7:00 م)" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">حالة الإتاحة</label>
+                            <select id="newCourseAvailable" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-[#008b9b] focus:outline-none">
+                                <option value="true">متوفر للتسجيل فوراً</option>
+                                <option value="false">غير متوفر (اكتمل العدد)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                        <button type="button" onclick="closeModal()" class="py-2 px-4 rounded-xl bg-slate-100 text-slate-700 font-bold">إلغاء</button>
+                        <button type="submit" class="py-2 px-5 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold shadow-md">حفظ ونشر في المنصة الرئيسية</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    let tempCoursePhotoData = null;
+    function previewNewCoursePhoto(input) {
+        const preview = document.getElementById('newCoursePhotoPreview');
+        if (!input.files || !input.files[0] || !preview) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            tempCoursePhotoData = e.target.result;
+            preview.innerHTML = `<img src="${tempCoursePhotoData}" class="w-full h-full object-cover">`;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+
+    function saveDirectCourse(e) {
+        e.preventDefault();
+        const title = document.getElementById('newCourseTitle').value.trim();
+        const instructorName = document.getElementById('newCourseInstructor').value.trim();
+        const category = document.getElementById('newCourseCategory').value.trim();
+        const instructorBio = document.getElementById('newCourseBio').value.trim();
+        const startDate = document.getElementById('newCourseStart').value;
+        const endDate = document.getElementById('newCourseEnd').value;
+        const scheduleTime = document.getElementById('newCourseTime').value.trim();
+        const available = document.getElementById('newCourseAvailable').value === 'true';
+
+        const id = 'course-' + Date.now();
+        const courses = getStore('albutana_courses');
+
+        const newCourse = {
+            id,
+            title,
+            category,
+            headline: title,
+            overview: title + ' — برنامج تخصصي تطبيقي معتمد بمركز البطانة برفاعة.',
+            instructorName,
+            instructorTitle: 'أستاذ معتمد بمركز البطانة',
+            instructorId: 'inst-' + Date.now(),
+            instructorImage: tempCoursePhotoData || null,
+            instructorBio: instructorBio || 'نخبة من أساتذة ودكاترة جامعة البطانة المعتمدين.',
+            startDate,
+            endDate,
+            scheduleTime,
+            available,
+            duration: '4 أسابيع معملية',
+            tag: available ? 'تسجيل مفتوح' : 'مكتمل',
+            level: 'جميع المستويات',
+            syllabus: [
+                { title: 'المحور التأسيسي والتطبيقي', desc: 'المفاهيم الأساسية والتدريب العملي المعملي.' },
+                { title: 'المشاريع والاعتماد', desc: 'تطبيق عملي كامل وإجراءات استخراج الشهادة.' }
+            ]
+        };
+
+        courses.unshift(newCourse);
+        setStore('albutana_courses', courses);
+        tempCoursePhotoData = null;
+        closeModal();
+        renderCourses();
+        alert(`تمت إضافة دورة "${title}" بنجاح! ستظهر الآن في الصفحة الرئيسية وجدول الدورات.`);
+    }
+
+    function exportAdmissionsCSV() {
+        const list = getStore('albutana_admissions');
+        if (list.length === 0) { alert('لا توجد بيانات لتصديرها.'); return; }
+        let csv = "Serial,FullName,NationalID,Phone,Department,Degree,Shift,Score,City,Date\n";
+        list.forEach(item => {
+            csv += `"${item.serial}","${item.fullName}","${item.nationalId}","${item.phone}","${item.departmentTitle || ''}","${item.degree || ''}","${item.shift || ''}","${item.score || ''}","${item.city || ''}","${item.submissionDate || ''}"\n`;
+        });
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `AlButana_Students_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // ==========================================
+    // ADMIN AUTHENTICATION & CREDENTIALS MANAGER
+    // ==========================================
+    const ADMIN_AUTH_KEY = 'albutana_admin_auth';
+    const ADMIN_SESSION_KEY = 'albutana_admin_session';
+
+    function getAdminCredentials() {
+        try {
+            const stored = JSON.parse(localStorage.getItem(ADMIN_AUTH_KEY));
+            if (stored && stored.username && stored.password) return stored;
+        } catch(e) {}
+        return { username: 'admin', password: '123' };
+    }
+
+    function saveAdminCredentials(username, password) {
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({
+            username: username.trim(),
+            password: password.trim()
+        }));
+    }
+
+    function isAdminLoggedIn() {
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    }
+
+    function adminLogout() {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        const subNav = document.getElementById('adminSubNav');
+        const main = document.getElementById('adminMain');
+        if (subNav) subNav.classList.add('hidden');
+        if (main) main.classList.add('hidden');
+        showAdminLoginModal();
+    }
+
+    function checkAdminAuth() {
+        const subNav = document.getElementById('adminSubNav');
+        const main = document.getElementById('adminMain');
+        if (!isAdminLoggedIn()) {
+            if (subNav) subNav.classList.add('hidden');
+            if (main) main.classList.add('hidden');
+            showAdminLoginModal();
+        } else {
+            if (subNav) subNav.classList.remove('hidden');
+            if (main) main.classList.remove('hidden');
+        }
+    }
+
+    function showAdminLoginModal() {
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-start relative border-2 border-[#082138] shadow-2xl space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-[#008b9b] flex items-center justify-center text-xl shrink-0">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-[#082138]">دخول لوحة إدارة المركز</h3>
+                        <span class="text-xs text-slate-500">منطقة مقيدة للمديرين المعتمدين فقط</span>
+                    </div>
+                </div>
+
+                <div id="adminDirectLoginFeedback"></div>
+
+                <form onsubmit="handleDirectAdminLogin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المستخدم *</label>
+                        <input id="directAdminUser" type="text" required placeholder="اسم المستخدم..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#0a2540] mb-1">كلمة المرور *</label>
+                        <input id="directAdminPass" type="password" required placeholder="كلمة المرور..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-[#082138] hover:bg-slate-800 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                        <i class="fas fa-arrow-right-to-bracket"></i>
+                        <span>تسجيل الدخول</span>
+                    </button>
+                    <a href="index.html" class="block w-full py-2.5 text-center text-xs text-slate-500 hover:text-slate-800 font-bold">
+                        العودة للمنصة الرئيسية
+                    </a>
+                </form>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function handleDirectAdminLogin(e) {
+        e.preventDefault();
+        const user = document.getElementById('directAdminUser')?.value.trim();
+        const pass = document.getElementById('directAdminPass')?.value.trim();
+        const fb = document.getElementById('adminDirectLoginFeedback');
+        const creds = getAdminCredentials();
+
+        if (user === creds.username && pass === creds.password) {
+            sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+            const subNav = document.getElementById('adminSubNav');
+            const main = document.getElementById('adminMain');
+            if (subNav) subNav.classList.remove('hidden');
+            if (main) main.classList.remove('hidden');
+            closeModal();
+            showAdminTab('partner-requests');
+            if (window.ButanaCloudSync) {
+                window.ButanaCloudSync.pull({ isAdmin: true });
+            }
+        } else {
+            if (fb) {
+                fb.innerHTML = `
+                    <div class="p-3 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold text-center">
+                        <i class="fas fa-triangle-exclamation ml-1"></i> اسم المستخدم أو كلمة المرور غير صحيحة!
+                    </div>
+                `;
+            }
+        }
+    }
+
+    // ==========================================
+    // ADMIN SETTINGS: CREDENTIALS + LANGUAGE + THEME
+    // ==========================================
+    function openAdminSettingsModal(activeTab = 'security') {
+        const isEn = (localStorage.getItem('albutana_lang') || 'ar') === 'en';
+        const isDark = (localStorage.getItem('albutana_theme') || 'light') === 'dark';
+
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full text-start relative border border-slate-200 shadow-2xl space-y-5">
+                <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+
+                <!-- Header -->
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                    <div class="w-11 h-11 rounded-2xl bg-[#eef8f9] text-[#008b9b] flex items-center justify-center text-xl shrink-0 shadow-inner">
+                        <i class="fas fa-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-[#082138]">
+                            ${isEn ? 'Admin Dashboard Settings' : 'إعدادات لوحة الإدارة'}
+                        </h3>
+                        <span class="text-[11px] text-slate-500">
+                            ${isEn ? 'Security (Password & Username) + Appearance & Language' : 'إعدادات الأمان (اسم المستخدم وكلمة السر) + المظهر واللغة'}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl text-xs font-bold">
+                    <button onclick="switchAdminSettingsTab('security')" id="adminSetTab-security" class="flex-1 py-2 px-2.5 rounded-xl transition-all ${activeTab === 'security' ? 'bg-white text-[#008b9b] shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                        <i class="fas fa-key ml-1"></i> <span>${isEn ? 'Credentials & Security' : 'اسم المستخدم وكلمة السر'}</span>
+                    </button>
+                    <button onclick="switchAdminSettingsTab('appearance')" id="adminSetTab-appearance" class="flex-1 py-2 px-2.5 rounded-xl transition-all ${activeTab === 'appearance' ? 'bg-white text-[#008b9b] shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                        <i class="fas fa-sliders ml-1"></i> <span>${isEn ? 'Language & Mode' : 'اللغة والوضع'}</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: SECURITY (USERNAME & PASSWORD) -->
+                <div id="adminSetPanel-security" class="${activeTab === 'security' ? '' : 'hidden'} space-y-3">
+                    <div id="adminDirectCredsFeedback"></div>
+
+                    <form onsubmit="handleDirectChangeCreds(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">${isEn ? 'Current Username' : 'اسم المستخدم الحالي'} *</label>
+                                <input id="dcCurrUser" type="text" required placeholder="${isEn ? 'Current username' : 'اسم المستخدم الحالي...'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">${isEn ? 'Current Password' : 'كلمة المرور الحالية'} *</label>
+                                <input id="dcCurrPass" type="password" required placeholder="${isEn ? 'Current password' : 'كلمة المرور الحالية...'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100">
+                            <label class="block text-xs font-bold text-[#0a2540] mb-1">${isEn ? 'New Username' : 'اسم المستخدم الجديد'} *</label>
+                            <input id="dcNewUser" type="text" required placeholder="${isEn ? 'New username' : 'اسم المستخدم الجديد...'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">${isEn ? 'New Password' : 'كلمة المرور الجديدة'} *</label>
+                                <input id="dcNewPass" type="password" required minlength="3" placeholder="${isEn ? 'New password' : 'كلمة المرور الجديدة...'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">${isEn ? 'Confirm Password' : 'تأكيد كلمة المرور'} *</label>
+                                <input id="dcConfPass" type="password" required minlength="3" placeholder="${isEn ? 'Confirm password' : 'تأكيد كلمة المرور...'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fas fa-check-double"></i>
+                            <span>${isEn ? 'Update Credentials' : 'حفظ وتحديث بيانات الدخول'}</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 2: APPEARANCE & LANGUAGE -->
+                <div id="adminSetPanel-appearance" class="${activeTab === 'appearance' ? '' : 'hidden'} space-y-3">
+                    <!-- Language Toggle -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-cyan-100/70 text-[#008b9b] flex items-center justify-center text-sm shrink-0">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-xs font-bold text-[#0a2540]">${isEn ? 'Dashboard Language' : 'لغة لوحة الإدارة'}</strong>
+                                <span class="text-[10px] text-slate-500">${isEn ? 'Current: English' : 'الحالية: العربية'}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleAdminLanguage()" class="py-2 px-3 rounded-xl bg-white hover:bg-[#eef8f9] border border-slate-200 text-xs font-bold text-[#008b9b] transition-all flex items-center gap-1.5 shadow-sm">
+                            <span>${isEn ? 'العربية' : 'English'}</span>
+                            <span class="px-1.5 py-0.2 rounded-full bg-[#008b9b] text-white text-[9px] font-mono">${isEn ? 'AR' : 'EN'}</span>
+                        </button>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100/70 text-amber-600 flex items-center justify-center text-sm shrink-0">
+                                <i class="fas ${isDark ? 'fa-sun text-amber-500' : 'fa-moon text-indigo-600'}"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-xs font-bold text-[#0a2540]">${isEn ? 'Appearance Theme' : 'مظهر الواجهة'}</strong>
+                                <span class="text-[10px] text-slate-500">${isDark ? (isEn ? 'Dark mode enabled' : 'الوضع الليلي مفعّل') : (isEn ? 'Light mode enabled' : 'الوضع النهاري مفعّل')}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleAdminTheme()" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 transition-all flex items-center gap-1.5 shadow-sm">
+                            <i class="fas ${isDark ? 'fa-sun text-amber-500' : 'fa-moon text-indigo-600'}"></i>
+                            <span>${isDark ? (isEn ? 'Light' : 'الوضع النهاري') : (isEn ? 'Dark' : 'الوضع الليلي')}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function switchAdminSettingsTab(tabId) {
+        const panels = ['security', 'appearance'];
+        panels.forEach(id => {
+            const p = document.getElementById('adminSetPanel-' + id);
+            const b = document.getElementById('adminSetTab-' + id);
+            if (p) {
+                if (id === tabId) p.classList.remove('hidden');
+                else p.classList.add('hidden');
+            }
+            if (b) {
+                if (id === tabId) {
+                    b.className = 'flex-1 py-2 px-2.5 rounded-xl transition-all bg-white text-[#008b9b] shadow-sm';
+                } else {
+                    b.className = 'flex-1 py-2 px-2.5 rounded-xl transition-all text-slate-600 hover:text-slate-900';
+                }
+            }
+        });
+    }
+
+    function applyAdminTheme(theme) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+            document.documentElement.classList.add('dark-theme');
+            document.body.classList.add('dark-theme');
+        } else {
+            document.documentElement.classList.remove('dark-theme');
+            document.body.classList.remove('dark-theme');
+        }
+    }
+
+    function toggleAdminTheme() {
+        const current = localStorage.getItem('albutana_theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('albutana_theme', next);
+        applyAdminTheme(next);
+        openAdminSettingsModal('appearance');
+    }
+
+    function applyAdminLanguage(lang) {
+        const isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ar';
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+        const titleEl = document.querySelector('header h1');
+        const subEl = document.querySelector('header span');
+        const settingsText = document.getElementById('adminSettingsBtnText');
+        const logoutText = document.getElementById('adminLogoutBtnText');
+        const backLinkText = document.getElementById('adminBackLinkText');
+
+        if (titleEl) titleEl.textContent = isEn ? 'Center Admin Dashboard' : 'لوحة تحكم إدارة المركز';
+        if (subEl) subEl.textContent = isEn ? 'Al-Butana Center for Science & Technology — Rufaa' : 'مركز البطانة للعلوم والتكنولوجيا — رفاعة';
+        if (settingsText) settingsText.textContent = isEn ? 'Settings' : 'الإعدادات';
+        if (logoutText) logoutText.textContent = isEn ? 'Logout' : 'تسجيل الخروج';
+        if (backLinkText) backLinkText.textContent = isEn ? 'Main Platform' : 'الواجهة الرئيسية';
+
+        const tabMap = {
+            'tabBtn-partner-requests': isEn ? 'Partner Requests' : 'طلبات الشراكة',
+            'tabBtn-admissions': isEn ? 'Applicants & Cards' : 'المتقدمون والبطاقات',
+            'tabBtn-partners': isEn ? 'Approved Partners' : 'الشراكات المعتمدة',
+            'tabBtn-certificates': isEn ? 'Certificates' : 'سجل الشهادات',
+            'tabBtn-courses': isEn ? 'Courses & Schedule' : 'الدورات التدريبية'
+        };
+
+        Object.entries(tabMap).forEach(([id, label]) => {
+            const btn = document.getElementById(id);
+            if (btn) {
+                const span = btn.querySelector('span:not([id*="badge"])');
+                if (span) span.textContent = label;
+            }
+        });
+    }
+
+    function toggleAdminLanguage() {
+        const current = localStorage.getItem('albutana_lang') || 'ar';
+        const next = current === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('albutana_lang', next);
+        applyAdminLanguage(next);
+        openAdminSettingsModal('appearance');
+    }
+
+    function handleDirectChangeCreds(e) {
+        e.preventDefault();
+        const currU = document.getElementById('dcCurrUser')?.value.trim();
+        const currP = document.getElementById('dcCurrPass')?.value.trim();
+        const newU = document.getElementById('dcNewUser')?.value.trim();
+        const newP = document.getElementById('dcNewPass')?.value.trim();
+        const confP = document.getElementById('dcConfPass')?.value.trim();
+        const fb = document.getElementById('adminDirectCredsFeedback');
+
+        const creds = getAdminCredentials();
+
+        if (currU !== creds.username || currP !== creds.password) {
+            if (fb) fb.innerHTML = '<div class="p-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold text-center">البيانات الحالية غير صحيحة!</div>';
+            return;
+        }
+        if (!newU || newU.length < 3) {
+            if (fb) fb.innerHTML = '<div class="p-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold text-center">اسم المستخدم يجب أن يكون 3 أحرف على الأقل.</div>';
+            return;
+        }
+        if (newP !== confP) {
+            if (fb) fb.innerHTML = '<div class="p-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold text-center">كلمتا المرور غير متطابقتين!</div>';
+            return;
+        }
+
+        saveAdminCredentials(newU, newP);
+        if (fb) fb.innerHTML = '<div class="p-2.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold text-center">تم تحديث اسم المستخدم وكلمة السر بنجاح!</div>';
+        setTimeout(() => { closeModal(); }, 1200);
+    }
+
+    // ==========================================
+    // UNIFIED CLOUD SYNC MODAL (GitHub Pages / Gist / Firebase)
+    // ==========================================
+    function openCloudSyncModal() {
+        if (!window.ButanaCloudSync) {
+            alert('ملف المزامنة cloud-sync.js غير محمّل.');
+            return;
+        }
+        const cfg = window.ButanaCloudSync.getConfigSync();
+        const token = window.ButanaCloudSync.getToken();
+        const status = window.ButanaCloudSync.getStatus();
+        const certCount = getStore('albutana_certificates').length;
+
+        const html = `
+            <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-xl w-full text-start relative border border-slate-200 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
+                <button onclick="closeModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-[#082138]">توحيد ومزامنة قاعدة البيانات لجميع الأجهزة</h3>
+                        <span class="text-[11px] text-slate-500">يعمل مباشرة مع GitHub Pages بدون ملفات Netlify • الشهادات الحالية: <strong>${certCount}</strong></span>
+                    </div>
+                </div>
+
+                <div id="cloudSyncModalFeedback" class="p-3 rounded-2xl border text-xs font-bold ${
+                    status.kind === 'synced' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+                    status.kind === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' :
+                    'bg-amber-50 border-amber-200 text-amber-800'
+                }">
+                    الحالة الحالية: ${escapeHtml(status.message || 'جاهز')}
+                </div>
+
+                <form id="cloudSyncForm" onsubmit="saveCloudSyncSettings(event)" class="space-y-3 text-xs">
+                    <div>
+                        <label class="block font-bold text-[#0a2540] mb-1">طريقة المزامنة السحابية</label>
+                        <select id="syncModeSelect" onchange="toggleSyncModeFields(this.value)" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#008b9b] focus:outline-none">
+                            <option value="github" ${cfg.mode === 'github' ? 'selected' : ''}>مستودع GitHub مباشرة (data/database.json) — موصى به</option>
+                            <option value="gist" ${cfg.mode === 'gist' ? 'selected' : ''}>GitHub Gist (مزامنة فورية خلال ثانية واحدة)</option>
+                            <option value="firebase" ${cfg.mode === 'firebase' ? 'selected' : ''}>Firebase Realtime Database (مزامنة فورية ثنائية الاتجاه)</option>
+                        </select>
+                    </div>
+
+                    <!-- GitHub Repo Fields -->
+                    <div id="syncFieldsGithub" class="${cfg.mode === 'github' ? '' : 'hidden'} space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-bold text-[#0a2540] mb-1">اسم المستخدم (Owner)</label>
+                                <input id="syncGhOwner" type="text" value="${escapeHtml(cfg.owner)}" placeholder="مثال: myusername" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[#0a2540] mb-1">اسم المستودع (Repo)</label>
+                                <input id="syncGhRepo" type="text" value="${escapeHtml(cfg.repo)}" placeholder="مثال: butana-center" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-bold text-[#0a2540] mb-1">الفرع (Branch)</label>
+                                <input id="syncGhBranch" type="text" value="${escapeHtml(cfg.branch)}" placeholder="main" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-[#0a2540] mb-1">مسار ملف البيانات</label>
+                                <input id="syncGhPath" type="text" value="${escapeHtml(cfg.dataPath)}" placeholder="data/database.json" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Gist Fields -->
+                    <div id="syncFieldsGist" class="${cfg.mode === 'gist' ? '' : 'hidden'} space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">معرف Gist (Gist ID)</label>
+                            <input id="syncGistId" type="text" value="${escapeHtml(cfg.gistId)}" placeholder="مثال: a1b2c3d4e5f6..." class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">اسم الملف داخل Gist</label>
+                            <input id="syncGistFile" type="text" value="${escapeHtml(cfg.gistFileName)}" placeholder="butana-database.json" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                        </div>
+                    </div>
+
+                    <!-- Firebase Fields -->
+                    <div id="syncFieldsFirebase" class="${cfg.mode === 'firebase' ? '' : 'hidden'} space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <label class="block font-bold text-[#0a2540] mb-1">رابط Firebase Realtime Database</label>
+                            <input id="syncFirebaseUrl" type="text" value="${escapeHtml(cfg.firebaseUrl)}" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full p-2 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                        </div>
+                    </div>
+
+                    <!-- Token field for GitHub/Gist -->
+                    <div id="syncTokenWrap" class="${cfg.mode === 'firebase' ? 'hidden' : ''}">
+                        <label class="block font-bold text-[#0a2540] mb-1">GitHub Personal Access Token <span class="text-slate-400 font-normal">(يُحفظ في متصفح الأدمن فقط ولا يُرفع للمستودع)</span></label>
+                        <input id="syncGhToken" type="password" value="${escapeHtml(token)}" placeholder="ghp_... أو github_pat_..." class="w-full p-2.5 rounded-xl border border-slate-300 dir-ltr text-start font-mono">
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fas fa-floppy-disk"></i>
+                            <span>حفظ الإعدادات</span>
+                        </button>
+                        <button type="button" onclick="handleManualSyncPush()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1.5">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                            <span>رفع الآن</span>
+                        </button>
+                        <button type="button" onclick="handleManualSyncPull()" class="py-2.5 px-4 rounded-xl bg-[#082138] hover:bg-slate-800 text-white font-bold flex items-center gap-1.5">
+                            <i class="fas fa-cloud-arrow-down"></i>
+                            <span>جلب الآن</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Quick Manual Backup / GitHub Upload Option (No Token Needed) -->
+                <div class="pt-3 border-t border-slate-200 space-y-2.5 text-xs">
+                    <div class="font-black text-[#0a2540]">خيار يدوي سريع (بدون الحاجة لـ Token):</div>
+                    <p class="text-[11px] text-slate-500">يمكنك تحميل ملف <span class="font-mono font-bold">database.json</span> ورفعه داخل مجلد <span class="font-mono font-bold">data/</span> على GitHub، أو تحميل <span class="font-mono font-bold">sync-config.json</span> لربط جميع الأجهزة تلقائياً.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="window.ButanaCloudSync.exportDatabaseFile()" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0a2540] font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-download"></i>
+                            <span>تصدير database.json</span>
+                        </button>
+                        <label class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fas fa-upload"></i>
+                            <span>استيراد ملف JSON</span>
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="handleImportDbFile(this)">
+                        </label>
+                        <button type="button" onclick="window.ButanaCloudSync.exportSyncConfigFile()" class="py-2 px-3 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-[#008b9b] font-bold flex items-center justify-center gap-1.5">
+                            <i class="fas fa-gear"></i>
+                            <span>تصدير sync-config</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        openModal(html);
+    }
+
+    function toggleSyncModeFields(mode) {
+        const gh = document.getElementById('syncFieldsGithub');
+        const gs = document.getElementById('syncFieldsGist');
+        const fb = document.getElementById('syncFieldsFirebase');
+        const tk = document.getElementById('syncTokenWrap');
+        if (gh) gh.classList.toggle('hidden', mode !== 'github');
+        if (gs) gs.classList.toggle('hidden', mode !== 'gist');
+        if (fb) fb.classList.toggle('hidden', mode !== 'firebase');
+        if (tk) tk.classList.toggle('hidden', mode === 'firebase');
+    }
+
+    function setSyncFeedback(ok, msg) {
+        const el = document.getElementById('cloudSyncModalFeedback');
+        if (!el) return;
+        el.className = `p-3 rounded-2xl border text-xs font-bold ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`;
+        el.textContent = msg;
+    }
+
+    function saveCloudSyncSettings(e) {
+        e.preventDefault();
+        const mode = document.getElementById('syncModeSelect').value;
+        const cfg = window.ButanaCloudSync.saveConfigOverride({
+            mode,
+            owner: document.getElementById('syncGhOwner').value.trim(),
+            repo: document.getElementById('syncGhRepo').value.trim(),
+            branch: document.getElementById('syncGhBranch').value.trim() || 'main',
+            dataPath: document.getElementById('syncGhPath').value.trim() || 'data/database.json',
+            gistId: document.getElementById('syncGistId').value.trim(),
+            gistFileName: document.getElementById('syncGistFile').value.trim() || 'butana-database.json',
+            firebaseUrl: document.getElementById('syncFirebaseUrl').value.trim()
+        });
+        window.ButanaCloudSync.setToken(document.getElementById('syncGhToken').value.trim());
+        setSyncFeedback(true, `تم حفظ إعدادات المزامنة (${cfg.mode}) بنجاح. اضغط "رفع الآن" لنشر البيانات الحالية لجميع الأجهزة.`);
+    }
+
+    async function handleManualSyncPush() {
+        // Save form fields first if modal is open
+        const modeEl = document.getElementById('syncModeSelect');
+        if (modeEl) {
+            window.ButanaCloudSync.saveConfigOverride({
+                mode: modeEl.value,
+                owner: document.getElementById('syncGhOwner').value.trim(),
+                repo: document.getElementById('syncGhRepo').value.trim(),
+                branch: document.getElementById('syncGhBranch').value.trim() || 'main',
+                dataPath: document.getElementById('syncGhPath').value.trim() || 'data/database.json',
+                gistId: document.getElementById('syncGistId').value.trim(),
+                gistFileName: document.getElementById('syncGistFile').value.trim() || 'butana-database.json',
+                firebaseUrl: document.getElementById('syncFirebaseUrl').value.trim()
+            });
+            window.ButanaCloudSync.setToken(document.getElementById('syncGhToken').value.trim());
+        }
+        setSyncFeedback(true, 'جارٍ رفع البيانات إلى السيرفر...');
+        const res = await window.ButanaCloudSync.push({ silent: false });
+        if (res.ok) setSyncFeedback(true, `تم رفع وتحديث قاعدة البيانات بنجاح على ${res.source} ✓`);
+        else setSyncFeedback(false, `تعذر الرفع: ${res.error || 'تحقق من الإعدادات والتوكن'}`);
+    }
+
+    async function handleManualSyncPull() {
+        setSyncFeedback(true, 'جارٍ جلب أحدث نسخة من السيرفر...');
+        const res = await window.ButanaCloudSync.pull({ isAdmin: true, force: true, silent: false });
+        if (res.ok) {
+            renderCertificates();
+            setSyncFeedback(true, `تم تحديث البيانات من ${res.source} بنجاح ✓`);
+        } else {
+            setSyncFeedback(false, 'لم يتم العثور على نسخة سحابية أو تعذر الاتصال.');
+        }
+    }
+
+    async function handleImportDbFile(input) {
+        const file = input && input.files && input.files[0];
+        if (!file) return;
+        try {
+            const imported = await window.ButanaCloudSync.importDatabaseFile(file);
+            renderCertificates();
+            setSyncFeedback(true, `تم استيراد الملف بنجاح (${(imported.certificates || []).length} شهادة).`);
+        } catch (err) {
+            setSyncFeedback(false, 'فشل الاستيراد: ' + (err.message || err));
+        } finally {
+            input.value = '';
+        }
+    }
+
+    function ensureInitialSeed() {
+        if (typeof CENTER_DATA === 'undefined') return;
+        if (!localStorage.getItem('albutana_courses')) {
+            setStore('albutana_courses', CENTER_DATA.initialCourses || [], true);
+        }
+        if (!localStorage.getItem('albutana_certificates')) {
+            setStore('albutana_certificates', CENTER_DATA.initialCertificates || [], true);
+        }
+        if (!localStorage.getItem('albutana_partners')) {
+            setStore('albutana_partners', CENTER_DATA.initialPartners || [], true);
+        }
+    }
+
+    // Init
+    ensureInitialSeed();
+    applyAdminTheme(localStorage.getItem('albutana_theme') || 'light');
+    applyAdminLanguage(localStorage.getItem('albutana_lang') || 'ar');
+    checkAdminAuth();
+    showAdminTab('partner-requests');
+    if (window.ButanaCloudSync) {
+        window.ButanaCloudSync.pull({ isAdmin: true });
+    }
+    </script>
+</body>
+</html>

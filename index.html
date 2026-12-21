@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصة مركز البطانة للعلوم والتكنولوجيا | رفاعة • السودان</title>
+    <meta name="description" content="المنصة الأكاديمية التفاعلية الرسمية لمركز البطانة للعلوم والتكنولوجيا للتدريب والتأهيل — رفاعة، ولاية الجزيرة، السودان. برامج متقدمة في الذكاء الاصطناعي، الأمن السيبراني، الحاسوب، القانون، واللغات.">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    
+    <!-- Google Fonts: Cairo, Tajawal, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- jsQR Library for Camera QR Scanning (Local with CDN fallback) -->
+    <script src="js/jsQR.min.js"></script>
+    <!-- QRCode Generator Library (Local standalone QRCode.js) -->
+    <script src="js/qrcode.min.js"></script>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#082138',
+                            dark: '#051829',
+                            text: '#0a2540',
+                            card: '#0c2e4e'
+                        },
+                        teal: {
+                            primary: '#008b9b',
+                            hover: '#007584',
+                            light: '#eef8f9',
+                            border: '#d2eff2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="h-full flex overflow-hidden bg-[#f8fcfd] text-slate-800 antialiased selection:bg-[#008b9b] selection:text-white">
+
+    <!-- ======================================================== -->
+    <!-- DYNAMIC & INTERACTIVE SIDEBAR (هيكل احترافي كمنصة تعليمي) -->
+    <!-- ======================================================== -->
+    <aside id="platformSidebar" class="hidden md:flex flex-col w-72 bg-[#082138] text-white shrink-0 border-l border-cyan-900/60 shadow-2xl relative z-40 h-full select-none">
+        
+        <!-- Sidebar Brand Header -->
+        <div class="h-20 flex items-center justify-between px-4 border-b border-cyan-900/50 bg-[#051829]/70 sidebar-logo-container">
+            <div class="flex items-center gap-3 overflow-hidden cursor-pointer" onclick="switchView('dashboard')">
+                <div class="relative w-12 h-12 rounded-2xl p-1 bg-white/10 border border-cyan-400/40 flex items-center justify-center shrink-0 shadow-inner group">
+                    <img src="assets/images/logo.png" alt="شعار مركز البطانة" class="w-full h-full object-contain transform group-hover:rotate-6 transition-transform">
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[#082138]"></span>
+                </div>
+                <div class="sidebar-header-text text-start overflow-hidden">
+                    <h1 class="text-sm font-black text-white leading-tight truncate">مركز البطانة</h1>
+                    <span class="text-[10px] text-cyan-300 font-bold block truncate">للعلوم والتكنولوجيا • رفاعة</span>
+                </div>
+            </div>
+
+            <!-- Collapse / Expand Toggle Button -->
+            <button onclick="toggleSidebar()" aria-label="Toggle Sidebar" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-[#008b9b] text-cyan-300 hover:text-white flex items-center justify-center transition-all border border-cyan-800/60 shrink-0">
+                <i id="sidebarToggleIcon" class="fas fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation Items -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-5 text-xs font-semibold">
+            
+            <!-- Group 1: البوابة الأكاديمية -->
+            <div>
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    البوابة الأكاديمية
+                </span>
+                <nav class="space-y-1">
+                    <a href="#dashboard" data-view-target="dashboard" data-view="dashboard" class="sidebar-link active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-house-chimney text-cyan-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الرئيسية والمنصة</span>
+                    </a>
+                    <a href="#journey" data-view-target="journey" data-view="journey" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-route text-amber-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">رحلة الطالب لسوق العمل</span>
+                        <span class="sidebar-badge mr-auto px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black">نصي</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Group 2: المهارات والبرامج والدورات -->
+            <div>
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    المهارات والدورات التدريبية
+                </span>
+                <nav class="space-y-1">
+                    <a href="#skills" data-view-target="skills" data-view="skills" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-brain text-emerald-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">مهارات يوفرها المركز</span>
+                        <span class="sidebar-badge mr-auto px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">6 مجالات</span>
+                    </a>
+                    <a href="#courses" data-view-target="courses" data-view="courses" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-book-open text-cyan-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الدورات المعتمدة والجدول</span>
+                        <span class="sidebar-badge mr-auto px-1.5 py-0.5 rounded bg-[#008b9b] text-white text-[9px] font-bold">مباشر</span>
+                    </a>
+                    <a href="courses.html" target="_blank" class="sidebar-link flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-cyan-300 transition-all text-start">
+                        <i class="fas fa-arrow-up-right-from-square text-cyan-300 w-5 text-center text-xs"></i>
+                        <span class="sidebar-text font-bold text-[11px]">فتح الدورات برابط مستقل</span>
+                    </a>
+                    <a href="#departments" data-view-target="departments" data-view="departments" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-sitemap text-indigo-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الأقسام والمسارات (24)</span>
+                    </a>
+                    <a href="#curriculum" data-view-target="curriculum" data-view="curriculum" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-book text-rose-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">دليل البرامج والمناهج 2026</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Group 3: الهيئة والشهادات والشراكات -->
+            <div>
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    الاعتماد والتحقق والشركاء
+                </span>
+                <nav class="space-y-1">
+                    <a href="#verify" data-view-target="verify" data-view="verify" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-award text-yellow-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">التحقق من صحة الشهادات</span>
+                        <span class="sidebar-badge mr-auto px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[9px] font-mono">QR</span>
+                    </a>
+                    <a href="#partners" data-view-target="partners" data-view="partners" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-handshake text-teal-300 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الشراكات المؤسسية</span>
+                    </a>
+                    <a href="#faculty" data-view-target="faculty" data-view="faculty" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-chalkboard-user text-emerald-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الهيئة التدريسية والخبراء</span>
+                    </a>
+                    <a href="#id-cards" data-view-target="id-cards" data-view="id-cards" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-id-card text-sky-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">بطاقات المتدربين الرقمية</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Group 4: القبول وشؤون الطلاب -->
+            <div>
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    القبول وشؤون الطلاب
+                </span>
+                <nav class="space-y-1">
+                    <a href="#admission" data-view-target="admission" data-view="admission" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-file-signature text-teal-300 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">بوابة القبول والتسجيل</span>
+                        <span class="sidebar-badge mr-auto px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black animate-pulse">متاح</span>
+                    </a>
+                    <a href="#faq" data-view-target="faq" data-view="faq" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-circle-question text-cyan-300 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">أسئلة حول المركز (FAQ)</span>
+                    </a>
+                    <a href="#contact" data-view-target="contact" data-view="contact" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-map-location-dot text-red-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الموقع والاتصال المباشر</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Group 5: الضبط والإعدادات (الوضع الليلي واللغة) -->
+            <!-- Group 5: الضبط والإعدادات -->
+            <div class="pt-2 border-t border-cyan-900/40">
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    الضبط والإعدادات
+                </span>
+                <nav class="space-y-1">
+                    <!-- زر مستقل يحمل اسم الإعدادات -->
+                    <button type="button" onclick="openSettingsModal()" class="w-full sidebar-link flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start group" title="الإعدادات (اللغة، المظهر، دخول الإدارة)">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <i class="fas fa-gear text-cyan-400 w-5 text-center text-sm shrink-0"></i>
+                            <span id="sidebarSettingsText" class="sidebar-text font-bold truncate">الإعدادات</span>
+                        </div>
+                        <span id="sidebarSettingsBadge" class="sidebar-badge px-2 py-0.5 rounded-full bg-cyan-900/60 text-cyan-200 text-[10px] font-bold shrink-0">ضبط</span>
+                    </button>
+                </nav>
+            </div>
+
+        </div>
+
+        <!-- Sidebar Footer Action Box -->
+        <div class="p-3 border-t border-cyan-900/60 bg-[#051829]/90 text-start">
+            <a href="https://wa.me/249917029294?text=مرحباً%20مركز%20البطانة%20للعلوم%20والتكنولوجيا%20برفاعة" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                <i class="fab fa-whatsapp text-sm"></i>
+                <span class="sidebar-text">واتساب شؤون الطلاب</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Mobile Slide-Out Drawer Menu -->
+    <div id="mobileSidebarDrawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex">
+        <div class="w-72 bg-[#082138] text-white h-full flex flex-col p-4 shadow-2xl overflow-y-auto custom-scrollbar border-l border-cyan-900">
+            <div class="flex items-center justify-between pb-4 border-b border-cyan-900/60 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <img src="assets/images/logo.png" alt="شعار المركز" class="w-10 h-10 object-contain">
+                    <div>
+                        <h2 class="text-xs font-black text-white">مركز البطانة</h2>
+                        <span class="text-[10px] text-cyan-300">رفاعة • السودان</span>
+                    </div>
+                </div>
+                <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1.5 text-xs font-bold flex-1 text-start">
+                <a href="#dashboard" data-view-target="dashboard" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-house-chimney text-cyan-400 w-5"></i>
+                    <span>الرئيسية والمنصة</span>
+                </a>
+                <a href="#skills" data-view-target="skills" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-brain text-emerald-400 w-5"></i>
+                    <span>مهارات يوفرها المركز</span>
+                </a>
+                <a href="#courses" data-view-target="courses" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-book-open text-cyan-400 w-5"></i>
+                    <span>الدورات التدريبية المعتمدة</span>
+                </a>
+                <a href="courses.html" target="_blank" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5 text-cyan-300">
+                    <i class="fas fa-arrow-up-right-from-square w-5"></i>
+                    <span>فتح الدورات برابط منفصل</span>
+                </a>
+                <a href="#journey" data-view-target="journey" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-route text-amber-400 w-5"></i>
+                    <span>رحلة الطالب لسوق العمل</span>
+                </a>
+                <a href="#verify" data-view-target="verify" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5 text-yellow-300">
+                    <i class="fas fa-award w-5"></i>
+                    <span>التحقق من صحة الشهادات</span>
+                </a>
+                <a href="#partners" data-view-target="partners" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-handshake text-teal-300 w-5"></i>
+                    <span>الشراكات المؤسسية</span>
+                </a>
+                <a href="#departments" data-view-target="departments" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-sitemap text-indigo-400 w-5"></i>
+                    <span>الأقسام والمسارات (24)</span>
+                </a>
+                <a href="#curriculum" data-view-target="curriculum" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-book text-rose-400 w-5"></i>
+                    <span>دليل البرامج والمناهج 2026</span>
+                </a>
+                <a href="#faculty" data-view-target="faculty" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-chalkboard-user text-emerald-400 w-5"></i>
+                    <span>الهيئة التدريسية والخبراء</span>
+                </a>
+                <a href="#admission" data-view-target="admission" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5 text-cyan-300">
+                    <i class="fas fa-file-signature w-5"></i>
+                    <span>بوابة القبول والتسجيل</span>
+                </a>
+                <a href="#faq" data-view-target="faq" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-circle-question text-cyan-300 w-5"></i>
+                    <span>أسئلة حول المركز (FAQ)</span>
+                </a>
+                <a href="#contact" data-view-target="contact" class="sidebar-link p-2.5 rounded-xl hover:bg-slate-800 flex items-center gap-2.5">
+                    <i class="fas fa-map-location-dot text-red-400 w-5"></i>
+                    <span>الموقع والاتصال</span>
+                </a>
+            </nav>
+
+            <!-- زر الإعدادات (موبايل) -->
+            <div class="pt-3 border-t border-cyan-900/60 my-2 space-y-1.5">
+                <button type="button" onclick="openSettingsModal(); closeMobileDrawer();" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-between border border-cyan-800/60 transition-all">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-gear text-cyan-400"></i>
+                        <span id="mobileSettingsText">الإعدادات</span>
+                    </div>
+                    <span class="text-[10px] text-cyan-300 font-normal">لغة • مظهر • إدارة</span>
+                </button>
+            </div>
+
+            <div class="pt-3 border-t border-cyan-900/60 mt-auto">
+                <a href="https://wa.me/249917029294" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>اتصال وواتساب: 0917029294</span>
+                </a>
+            </div>
+        </div>
+        <div class="flex-1" onclick="toggleMobileDrawer()"></div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MAIN PLATFORM CANVAS & VIEWPORT                          -->
+    <!-- ======================================================== -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+        
+        <!-- Top Application Header Bar -->
+        <header id="platformTopbar" class="h-20 bg-white border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 shadow-sm relative z-30 select-none">
+            
+            <!-- Left: Mobile Menu & Breadcrumb -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileDrawer()" aria-label="Open Drawer" class="md:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082138] border border-slate-200">
+                    <i class="fas fa-bars text-base"></i>
+                </button>
+
+                <div class="text-start">
+                    <h2 id="topbarViewTitle" class="text-sm sm:text-base font-black text-[#0a2540] flex items-center">
+                        <i class="fas fa-house text-[#008b9b] ml-2"></i> الرئيسية • بوابة المنصة الأكاديمية
+                    </h2>
+                    <div class="flex items-center gap-2 text-[11px] text-slate-400 font-semibold">
+                        <span>مركز البطانة برفاعة</span>
+                        <span>/</span>
+                        <span id="topbarBreadcrumb" class="text-[#008b9b]">الرئيسية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Live Search Bar (Desktop) -->
+            <div class="hidden lg:block relative w-80 xl:w-96">
+                <div class="relative">
+                    <input id="globalPlatformSearch" type="text" placeholder="ابحث عن دورة، أستاذ، تخصص، شهادة..." class="w-full py-2 px-4 pr-10 rounded-2xl bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#008b9b] text-xs text-slate-700 focus:outline-none transition-all">
+                    <i class="fas fa-search absolute top-3 right-3.5 text-slate-400 text-xs"></i>
+                </div>
+                <div id="searchResultsDropdown" class="hidden absolute top-12 right-0 w-[22rem] sm:w-[28rem] xl:w-[32rem] bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 max-h-[30rem] overflow-y-auto custom-scrollbar">
+                </div>
+            </div>
+
+            <!-- Right: Sudan Real-Time Clock & CTA Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="sudanClock" class="hidden xl:flex items-center text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                </div>
+
+                <button onclick="switchView('verify')" class="py-2.5 px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200 transition-all flex items-center gap-1.5" title="التحقق من صحة الشهادة">
+                    <i class="fas fa-qrcode text-amber-600"></i>
+                    <span class="hidden sm:inline">تحقق من شهادة</span>
+                </button>
+
+                <button onclick="openSettingsModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition-all flex items-center gap-1.5 shadow-sm" title="الإعدادات وضبط المنصة">
+                    <i class="fas fa-gear text-[#008b9b]"></i>
+                    <span id="topbarSettingsText" class="hidden sm:inline">الإعدادات</span>
+                </button>
+
+                <button onclick="switchView('admission')" class="py-2.5 px-4 sm:px-5 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-black shadow-md shadow-teal-900/10 transition-all flex items-center gap-1.5 transform hover:-translate-y-0.5">
+                    <i class="fas fa-file-signature text-xs"></i>
+                    <span>قدّم الآن</span>
+                </button>
+            </div>
+
+        </header>
+
+        <!-- Marquee Ticker Bar (شريط ترحيبي متحرك) -->
+        <div class="bg-gradient-to-r from-[#051829] via-[#008b9b] to-[#082138] text-white py-2 px-4 shadow-sm flex items-center overflow-hidden border-b border-cyan-800/40 select-none z-20">
+            <div class="flex items-center gap-1.5 bg-[#082138]/90 text-cyan-300 px-3 py-1 rounded-xl text-[11px] font-black shrink-0 border border-cyan-500/30 ml-3 shadow-inner">
+                <i class="fas fa-bullhorn text-amber-400 animate-pulse"></i>
+                <span>تنبيه</span>
+            </div>
+            <div class="overflow-hidden whitespace-nowrap flex-1 relative ticker-wrapper">
+                <div class="inline-block ticker-track text-xs sm:text-sm font-bold text-white tracking-wide">
+                    <span>مرحبا بكم في مركز البطانة للعلوم والتكنولوجيا هدفنا هو مستقبلك</span>
+                    <span class="mx-8 text-cyan-300">✦</span>
+                    <span>مرحبا بكم في مركز البطانة للعلوم والتكنولوجيا هدفنا هو مستقبلك</span>
+                    <span class="mx-8 text-cyan-300">✦</span>
+                    <span>مرحبا بكم في مركز البطانة للعلوم والتكنولوجيا هدفنا هو مستقبلك</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewport Container for All SPA Views -->
+        <main id="mainViewport" class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 space-y-8">
+            
+            <!-- ======================================================== -->
+            <!-- VIEW 1: DASHBOARD & OVERVIEW (الرئيسية والمنصة)          -->
+            <!-- ======================================================== -->
+            <section id="view-dashboard" class="platform-view active-view space-y-8">
+                
+                <!-- Hero Showcase Banner -->
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#051829] via-[#082138] to-[#0a2540] text-white p-6 sm:p-10 shadow-xl border border-cyan-900/60">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 text-start">
+                        
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-500/30">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                <span>الصرح التكنولوجي الأول في رفاعة وشرق الجزيرة — السودان</span>
+                            </div>
+
+                            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight">
+                                نبني مستقبل التقنية في رفاعة
+                                <span class="block text-cyan-300 mt-1 text-xl sm:text-2xl md:text-3xl font-extrabold">
+                                    — السودان — برامج أكاديمية وتدريبية متقدمة
+                                </span>
+                            </h1>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium max-w-2xl">
+                                مركز تأهيل وتدريب شامل في علوم الحاسوب، الذكاء الاصطناعي، الأمن السيبراني، القانون، واللغات. مقررات معتمدة بإشراف نخبة من أساتذة ودكاترة جامعة البطانة وخبراء دوليين.
+                            </p>
+
+                            <!-- Hero Actions -->
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="switchView('skills')" class="py-3 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-all flex items-center gap-2">
+                                    <i class="fas fa-brain"></i>
+                                    <span>استعراض المهارات التي يوفرها المركز</span>
+                                </button>
+                                <button onclick="switchView('courses')" class="py-3 px-6 rounded-2xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-xs shadow-lg transition-all flex items-center gap-2">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>جدول الدورات المعتمدة</span>
+                                </button>
+                                <button onclick="switchView('verify')" class="py-3 px-5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 text-amber-300 font-bold text-xs border border-amber-400/30 transition-all flex items-center gap-1.5">
+                                    <i class="fas fa-award"></i>
+                                    <span>التحقق من الشهادات (QR)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Center Official Emblem Showcase -->
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="relative group">
+                                <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full p-2 bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border-2 border-cyan-400/40 shadow-2xl flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500 pulse-glow">
+                                    <img src="assets/images/logo.png" alt="شعار مركز البطانة المعتمد" class="w-full h-full object-contain filter drop-shadow-xl">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 100% Real Live Statistics (Calculated Dynamically from Real Data) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3 text-start">
+                        <span class="text-xs font-bold text-slate-500 flex items-center gap-1">
+                            <i class="fas fa-chart-line text-[#008b9b]"></i>
+                            <span>إحصائيات المنصة الحية (محسوبة فعلياً من قاعدة البيانات المسجلة):</span>
+                        </span>
+                    </div>
+                    <div id="heroStatsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Skills & Competencies Showcase in Dashboard -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-start space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-[#008b9b] block mb-1">القدرات والخبرات التخصصية</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-[#0a2540]">المهارات والقدرات التي يوفرها المركز</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">تأهيل تطبيقي مباشر يعتمد على إكساب الدارس المهارات التخصصية في 6 مجالات كبرى</p>
+                        </div>
+                        <button onclick="switchView('skills')" class="py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-[#eef8f9] text-[#008b9b] text-xs font-bold transition-all">
+                            استعراض تفاصيل كافة المهارات
+                        </button>
+                    </div>
+
+                    <!-- 6 Colored Pillars Icons Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">الحاسوب والذكاء الاصطناعي</strong>
+                        </div>
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-slate-100 border border-slate-300 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-[#082138] text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-scale-balanced"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">القانون والتقنية والمعادلة</strong>
+                        </div>
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-teal-50 border border-teal-200 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-[#008b9b] text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">المحاسبة والعلوم المالية</strong>
+                        </div>
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-solar-panel"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">الهندسة والطاقة الشمسية</strong>
+                        </div>
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-heart-pulse"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">المجالات الطبية والصحية</strong>
+                        </div>
+                        <div onclick="switchView('skills')" class="cursor-pointer p-4 rounded-2xl bg-purple-50 border border-purple-200 text-center hover:scale-105 transition-transform flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-2xl mb-2 shadow-md">
+                                <i class="fas fa-users-gear"></i>
+                            </div>
+                            <strong class="text-xs font-bold text-slate-800">الموارد البشرية و TOT</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Real Courses Showcase -->
+                <div class="space-y-4 text-start">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-[#008b9b] block mb-1">تسجيل مفتوح لعام 2026</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-[#0a2540]">أبرز الدورات التدريبية المعتمدة</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="courses.html" target="_blank" class="text-xs font-bold text-[#008b9b] hover:underline flex items-center gap-1">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                                <span>رابط مستقل للدورات</span>
+                            </a>
+                            <button onclick="switchView('courses')" class="py-2 px-4 rounded-xl bg-[#008b9b] text-white text-xs font-bold hover:bg-[#007584]">
+                                عرض الجدول بالكامل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="featuredCoursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Institutional Partnerships Showcase (With Interlocking Hands Icon fa-handshake) -->
+                <div class="bg-gradient-to-br from-[#082138] to-[#0c2e4e] rounded-3xl p-6 sm:p-8 text-white text-start space-y-4 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyan-800/60 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 text-cyan-300 flex items-center justify-center text-2xl">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-cyan-300 block">شراكات الاعتماد والتطوير الأكاديمي</span>
+                                <h3 class="text-lg sm:text-xl font-black text-white">الشراكات والاتفاقيات مع المؤسسات الكبرى</h3>
+                            </div>
+                        </div>
+                        <button onclick="switchView('partners')" class="py-2 px-4 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-bold transition-all">
+                            استعراض كافة الشراكات
+                        </button>
+                    </div>
+
+                    <div id="dashboardPartnersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 2: COURSES & PROGRAMS (الدورات المعتمدة والجدول)     -->
+            <!-- ======================================================== -->
+            <section id="view-courses" class="platform-view space-y-6">
+                
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-start">
+                    <div>
+                        <span class="text-xs font-bold text-[#008b9b] block mb-1">جدول الدورات المعتمدة والمواعيد 2026</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">الدورات التدريبية المعتمدة برفاعة</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            تتضمن اسم الدورة، أستاذ الدورة وسيرته الذاتية، تاريخ البداية والنهاية، زمن المحاضرات، والإتاحة الحالية.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="courses.html" target="_blank" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#082138] text-xs font-bold transition-all border border-slate-300 flex items-center gap-1.5">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                            <span>فتح في رابط مستقل</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course Category Filters -->
+                <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200 text-start">
+                    <button onclick="filterCourses('all')" data-category="all" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#008b9b] text-white shadow-sm">
+                        جميع الدورات (All)
+                    </button>
+                    <button onclick="filterCourses('حاسوب')" data-category="حاسوب" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        الحاسوب والذكاء الاصطناعي
+                    </button>
+                    <button onclick="filterCourses('السيبراني')" data-category="السيبراني" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        الأمن السيبراني
+                    </button>
+                    <button onclick="filterCourses('البرمجة')" data-category="البرمجة" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        البرمجة (Python)
+                    </button>
+                    <button onclick="filterCourses('القانون')" data-category="القانون" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        القانون وامتحان المعادلة
+                    </button>
+                    <button onclick="filterCourses('الإنجليزية')" data-category="الإنجليزية" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        اللغة الإنجليزية
+                    </button>
+                </div>
+
+                <!-- Courses Grid -->
+                <div id="allCoursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 3: SKILLS & CAPABILITIES (مهارات يوفرها المركز)     -->
+            <!-- ======================================================== -->
+            <section id="view-skills" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">القدرات والخبرات التي يكتسبها المتدرب</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">المهارات والقدرات التي يوفرها المركز</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        يقدم مركز البطانة برفاعة تدريباً عملياً نوعياً يركز على إكساب الدارس المهارات التخصصية الدقيقة بدلاً من الحفظ النظري، في 6 مجالات حيوية:
+                    </p>
+                </div>
+
+                <!-- Skills Pillars Grid with Enormous Icons -->
+                <div id="skillsPillarsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 4: STUDENT JOURNEY POSTER (رحلة الطالب نصية بالكامل)-->
+            <!-- ======================================================== -->
+            <section id="view-journey" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">الملصق الأكاديمي الرسمي بصيغة نصية تفاعلية</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">رحلة الطالب في المركز من التأهيل إلى سوق العمل</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        تصميم نصي متكامل يحاكي الملصق الرسمي مع الحفاظ التام على النصوص والألوان والمسارات والفرص الوظيفية.
+                    </p>
+                </div>
+
+                <!-- Pure HTML/CSS Recreated Student Journey Poster -->
+                <div id="nativeStudentJourneyContainer">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 5: CERTIFICATE VERIFICATION (التحقق من صحة الشهادة)-->
+            <!-- ======================================================== -->
+            <section id="view-verify" class="platform-view space-y-8 text-start">
+                
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center text-3xl shadow-md">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <span class="text-xs font-bold text-[#008b9b] block">المنظومة الرقمية للتحقق الموحد</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">التحقق من بيانات الطالب المسجل</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        أدخل رقم الشهادة أو اسم المتدرب (بالعربية أو الإنجليزية) أو امسح رمز الاستجابة السريعة (QR Code) لعرض بيانات الطالب المسجلة.
+                    </p>
+                </div>
+
+                <!-- Verification Form Card -->
+                <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-4">
+                    <form id="certificateVerifyForm" class="space-y-4">
+                        <div>
+                            <label for="certQueryInput" class="block text-xs font-bold text-[#0a2540] mb-1.5">رقم الشهادة أو اسم المتدرب (عربي / إنجليزي) <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input id="certQueryInput" type="text" placeholder="مثال: BST-2026/001#A أو 20261042 أو اسم المتدرب" class="w-full py-3.5 px-4 pr-11 rounded-2xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white dir-ltr text-start font-mono">
+                                <i class="fas fa-barcode absolute top-4 right-3.5 text-slate-400 text-base"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="submit" class="py-3.5 rounded-2xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                                <i class="fas fa-magnifying-glass"></i>
+                                <span>تحقق من البيانات</span>
+                            </button>
+                            <button type="button" id="startQRScanBtn" onclick="startQRCameraScanner()" class="py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                                <i class="fas fa-camera"></i>
+                                <span>مسح QR بالكاميرا</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- QR Camera Scanner Live View -->
+                    <div id="qrScannerContainer" class="hidden rounded-2xl overflow-hidden border-2 border-amber-400 relative">
+                        <div class="bg-amber-500 text-white text-center text-xs font-bold py-2 flex items-center justify-center gap-2">
+                            <i class="fas fa-camera animate-pulse"></i>
+                            <span>الكاميرا تعمل — ضع رمز QR أمام الكاميرا</span>
+                            <button onclick="stopQRCameraScanner()" class="mr-auto px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold">
+                                <i class="fas fa-times ml-1"></i>إيقاف
+                            </button>
+                        </div>
+                        <div class="relative bg-black">
+                            <video id="qrVideo" class="w-full max-h-56 object-cover" autoplay playsinline muted></video>
+                            <canvas id="qrCanvas" class="hidden"></canvas>
+                            <!-- Scanner crosshair overlay -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-40 h-40 border-2 border-amber-400 rounded-xl relative">
+                                    <div class="absolute top-0 left-0 w-5 h-5 border-t-4 border-l-4 border-amber-400 rounded-tl-lg"></div>
+                                    <div class="absolute top-0 right-0 w-5 h-5 border-t-4 border-r-4 border-amber-400 rounded-tr-lg"></div>
+                                    <div class="absolute bottom-0 left-0 w-5 h-5 border-b-4 border-l-4 border-amber-400 rounded-bl-lg"></div>
+                                    <div class="absolute bottom-0 right-0 w-5 h-5 border-b-4 border-r-4 border-amber-400 rounded-br-lg"></div>
+                                    <!-- Scan line animation -->
+                                    <div class="qr-scan-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="qrScanStatus" class="py-2 px-3 bg-slate-900 text-center text-[11px] text-slate-300 font-mono">جارٍ البحث عن رمز QR...</div>
+                    </div>
+
+                    <div id="certVerificationResult" class="pt-2">
+                        <!-- Verification result or error message injected by JS -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 6: PARTNERSHIPS (الشراكات المؤسسية)                -->
+            <!-- ======================================================== -->
+            <section id="view-partners" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fas fa-handshake text-2xl text-[#008b9b]"></i>
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">الشراكات والاتفاقيات المؤسسية</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        اتفاقيات تعاون وبروتوكولات تدريب مع الجامعات، المؤسسات التكنولوجية، المرافق الطبية، ومكاتب القانون — معتمدة ومفعّلة رسمياً.
+                    </p>
+                </div>
+
+                <!-- Active Partners Grid -->
+                <div id="partnersGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+                <!-- Empty state if no approved partners -->
+                <div id="partnersEmptyState" class="hidden text-center py-10">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center text-3xl mb-3">
+                        <i class="fas fa-handshake-slash"></i>
+                    </div>
+                    <p class="text-sm text-slate-500 font-bold">لا توجد شراكات معتمدة حالياً</p>
+                    <p class="text-xs text-slate-400 mt-1">يمكنك تقديم طلب شراكة عبر النموذج أدناه</p>
+                </div>
+
+                <!-- Partnership Request Form -->
+                <div class="bg-gradient-to-br from-[#f8fcfd] to-white rounded-3xl border-2 border-[#d2eff2] p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-[#eef8f9] text-[#008b9b] border border-[#d2eff2] flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-black text-[#0a2540]">تقديم طلب شراكة مؤسسية</h3>
+                            <p class="text-xs text-slate-500">سيتم مراجعة طلبكم والرد خلال 48 ساعة</p>
+                        </div>
+                    </div>
+
+                    <form id="partnerRequestForm" class="space-y-4" onsubmit="submitPartnerRequest(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المؤسسة أو الجهة <span class="text-red-500">*</span></label>
+                                <input id="reqPartnerName" type="text" required placeholder="مثال: جامعة البطانة، شركة التقنية..." class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">نوع المؤسسة <span class="text-red-500">*</span></label>
+                                <select id="reqPartnerType" required class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white">
+                                    <option value="">-- اختر نوع المؤسسة --</option>
+                                    <option value="جامعة ومعهد أكاديمي">جامعة ومعهد أكاديمي</option>
+                                    <option value="شريك تكنولوجي وتقني">شريك تكنولوجي وتقني</option>
+                                    <option value="شراكة صحية وطبية">شراكة صحية وطبية</option>
+                                    <option value="شراكة قانونية ومهنية">شراكة قانونية ومهنية</option>
+                                    <option value="شراكة حكومية ورسمية">شراكة حكومية ورسمية</option>
+                                    <option value="شراكة تجارية وأعمال">شراكة تجارية وأعمال</option>
+                                    <option value="شراكة بحثية وعلمية">شراكة بحثية وعلمية</option>
+                                    <option value="منظمة غير حكومية">منظمة غير حكومية</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">اسم المسؤول عن التواصل <span class="text-red-500">*</span></label>
+                                <input id="reqContactName" type="text" required placeholder="الاسم الكامل للمسؤول..." class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1">رقم التواصل (واتساب) <span class="text-red-500">*</span></label>
+                                <input id="reqContactPhone" type="text" required placeholder="مثال: 0912345678" class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white dir-ltr text-start">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#0a2540] mb-1">مجال التعاون المقترح <span class="text-red-500">*</span></label>
+                            <textarea id="reqScope" rows="3" required placeholder="صف مجال التعاون والاستفادة المتبادلة بين مؤسستكم والمركز..." class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#0a2540] mb-1">المدينة / الموقع الجغرافي</label>
+                            <input id="reqLocation" type="text" placeholder="مثال: رفاعة، الخرطوم، مدني..." class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:border-[#008b9b] focus:outline-none bg-white">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+                            <span class="text-[11px] text-slate-500">سيتم إرسال إشعار بالقبول أو الرفض عبر واتساب</span>
+                            <button type="submit" class="py-3 px-8 rounded-2xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-xs transition-all flex items-center gap-2 shadow-md">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>إرسال طلب الشراكة</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 7: DEPARTMENTS (الأقسام والمسارات الـ 24)           -->
+            <!-- ======================================================== -->
+            <section id="view-departments" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">الخطة الأكاديمية الشاملة لمركز البطانة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">أقسام المركز ومساراتها المهنية (24 مساراً معتمداً)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        خطة متكاملة تضم أكثر من 300 برنامج تدريبي تغطي التخصصات التقنية، القانونية، الطبية، الإدارية، والحرفية.
+                    </p>
+                </div>
+
+                <div id="departmentsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 8: BROCHURES CATALOG (دليل البرامج والمناهج نصياً)  -->
+            <!-- ======================================================== -->
+            <section id="view-curriculum" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">المكتبة الأكاديمية ومطبوعات المركز نصياً بالكامل</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">دليل البرامج التدريبية الشامل 2026 (نصوص البرامج)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        تم تحويل صور المناهج إلى نصوص حية قابلة للبحث والتحديد والتصفح بنفس تنسيق وألوان الصور الأصلية.
+                    </p>
+                </div>
+
+                <!-- Pure HTML/CSS Text Catalog for Parts 1, 2, 3 -->
+                <div id="nativeBrochuresCatalogContainer" class="space-y-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 9: FACULTY (الهيئة التدريسية والسير الذاتية)        -->
+            <!-- ======================================================== -->
+            <section id="view-faculty" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">الكفاءات العلمية بجامعة البطانة والمركز</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">الهيئة التدريسية والخبراء الأكاديميين</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        سير ذاتية حقيقية وموثقة لنخبة الدكاترة والأساتذة المشرفين على التدريس والبحوث.
+                    </p>
+                </div>
+
+                <div id="facultyGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 10: ADMISSION & REGISTRATION (بوابة القبول)         -->
+            <!-- ======================================================== -->
+            <section id="view-admission" class="platform-view space-y-8 text-start">
+                
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">بوابة القبول والتسجيل الأكاديمي المباشر 2026</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">استمارة التقديم للفصل الدراسي القادم برفاعة</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                        املأ بياناتك بدقة للحصول فوراً على إشعار القبول الرسمي ورقم طلبك المعتمد لاستلام بطاقتك من مقر المركز.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left: Admission Form -->
+                    <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+                        <form id="platformAdmissionForm" class="space-y-6">
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">اسم الطالب الرباعي <span class="text-red-500">*</span></label>
+                                    <input id="admFullName" type="text" required placeholder="أدخل اسمك كاملاً كما في الهوية..." class="w-full py-3 px-4 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">الرقم الوطني / جواز السفر <span class="text-red-500">*</span></label>
+                                    <input id="admNationalId" type="text" required placeholder="مثال: 12345678901" class="w-full py-3 px-4 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white dir-ltr text-start">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">رقم الهاتف / واتساب <span class="text-red-500">*</span></label>
+                                    <input id="admPhone" type="tel" required placeholder="مثال: 0912345678" class="w-full py-3 px-4 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white dir-ltr text-start">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">البريد الإلكتروني (اختياري)</label>
+                                    <input id="admEmail" type="email" placeholder="student@example.com" class="w-full py-3 px-4 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white dir-ltr text-start">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">القسم والمسار المطلوب <span class="text-red-500">*</span></label>
+                                    <select id="admDepartment" required class="w-full py-3 px-3 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white">
+                                        <option value="cs">الحاسوب وتقنية المعلومات</option>
+                                        <option value="cyber-ai">الأمن السيبراني والذكاء الاصطناعي</option>
+                                        <option value="law">القانون ومزاولة المهنة (المعادلة)</option>
+                                        <option value="english">اللغة الإنجليزية والترجمة</option>
+                                        <option value="networks">الشبكات والإنترنت</option>
+                                        <option value="business-finance">المحاسبة والعلوم المالية</option>
+                                        <option value="engineering">الهندسة والطاقة الشمسية</option>
+                                        <option value="health-medical">المجال الطبي والصحي</option>
+                                        <option value="hr-development">الموارد البشرية والتنمية</option>
+                                        <option value="academic-research">البحث العلمي والإحصاء</option>
+                                        <option value="media-content">الإعلام والمحتوى الرقمي</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">الدرجة الأكاديمية <span class="text-red-500">*</span></label>
+                                    <select id="admDegree" required class="w-full py-3 px-3 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white">
+                                        <option value="دبلوم تقني معتمد (سنتان)">دبلوم تقني معتمد (سنتان)</option>
+                                        <option value="كورس مهني مكثف بشهادة">كورس مهني مكثف بشهادة</option>
+                                        <option value="شهادة احترافية دولية">شهادة احترافية دولية</option>
+                                        <option value="برنامج تدريب عملي معملي">برنامج تدريب عملي معملي</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">الفترة الدراسية <span class="text-red-500">*</span></label>
+                                    <select id="admShift" required class="w-full py-3 px-3 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white">
+                                        <option value="الفترة الصباحية (8:00 ص - 2:00 م)">الفترة الصباحية (8:00 ص - 2:00 م)</option>
+                                        <option value="الفترة المسائية (4:30 م - 8:30 م)">الفترة المسائية (4:30 م - 8:30 م)</option>
+                                        <option value="عطلة نهاية الأسبوع (مكثف)">عطلة نهاية الأسبوع (مكثف)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-[#0a2540] mb-1.5">المدينة ومحل الإقامة الحالي</label>
+                                    <input id="admCity" type="text" placeholder="مثال: مدينة رفاعة، تمبول، ود مدني، الخرطوم..." class="w-full py-3 px-4 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b] bg-slate-50 focus:bg-white">
+                                </div>
+                            
+                            <!-- حقل الصورة الشخصية -->
+                            <div>
+                                <label class="block text-xs font-bold text-[#0a2540] mb-1.5">الصورة الشخصية <span class="text-slate-400 font-normal">(اختياري — ستظهر على البطاقة)</span></label>
+                                <div class="flex items-center gap-4">
+                                    <div id="admPhotoPreview" class="w-16 h-16 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+                                        <i class="fas fa-camera text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="admPhoto" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#eef8f9] file:text-[#008b9b] hover:file:bg-[#d2eff2]" onchange="previewAdmPhoto(this)">
+                                        <p class="text-[10px] text-slate-400 mt-1"><i class="fas fa-info-circle ml-1"></i>الصورة ستستخدم في بطاقة المتدرب (JPG/PNG)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-[#008b9b]" hover:bg-[#007584] text-white font-black text-sm shadow-lg shadow-teal-900/20 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-check-circle"></i>
+                                <span>تأكيد التقديم واستخراج إشعار القبول الرسمي فوراً</span>
+                            </button>
+
+                            <p class="text-center text-[11px] text-slate-500">
+                                <i class="fas fa-shield-alt text-[#008b9b] ml-1"></i> يتم تسجيل طلبك واعتماده فورياً برقم طلب معتمد بمقر المركز برفاعة.
+                            </p>
+
+                        </form>
+                    </div>
+
+                    <!-- Right: Application Inquiry & Instructions -->
+                    <div class="lg:col-span-4 space-y-6">
+                        
+                        <!-- Inquiry Box -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#eef8f9] text-[#008b9b] flex items-center justify-center text-lg">
+                                    <i class="fas fa-magnifying-glass"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-black text-[#0a2540]">الاستعلام عن طلب سابق</h3>
+                                    <span class="text-[10px] text-slate-400">برقم الطلب أو الرقم الوطني أو الهاتف</span>
+                                </div>
+                            </div>
+
+                            <form id="applicationInquiryForm" class="space-y-3">
+                                <input id="inquiryQueryInput" type="text" required placeholder="أدخل رقم الطلب أو الرقم الوطني..." class="w-full py-2.5 px-3 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#008b9b]">
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-[#082138] text-white text-xs font-bold transition-all">
+                                    بحث واستعلام
+                                </button>
+                            </form>
+
+                            <div id="inquiryResultContainer">
+                            </div>
+                        </div>
+
+                        <!-- Location & Contact -->
+                        <div class="card-cyan-light bg-[#eef8f9] rounded-3xl p-6 border border-[#d2eff2] space-y-3">
+                            <h4 class="text-xs font-black text-[#0a2540] flex items-center gap-1.5">
+                                <i class="fas fa-location-dot text-[#008b9b]"></i>
+                                <span>مقر استكمال التسجيل برفاعة</span>
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                السودان – مدينة رفاعة، السوق، شرق صيدلية المعلم وجنوب مستوصف الجابري الطبي.
+                            </p>
+                            <div class="pt-2 border-t border-[#d2eff2] text-xs font-bold text-slate-700 space-y-1">
+                                <p><i class="fas fa-phone text-[#008b9b] ml-1"></i> للاستفسار والمكالمات: +249909206694</p>
+                                <p><i class="fab fa-whatsapp text-emerald-600 ml-1"></i> واتساب: +249909206694</p>
+                                <p><i class="fas fa-envelope text-[#008b9b] ml-1"></i> bstcen@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Social Contact -->
+                        <div class="bg-gradient-to-br from-[#082138] to-[#0c2e4e] text-white rounded-3xl p-5 space-y-3 shadow-xl">
+                            <h4 class="text-xs font-black text-white">روابط المركز الرسمية</h4>
+                            <div class="space-y-2 text-xs">
+                                <a href="https://chat.whatsapp.com/KWYAUUUEuhoHHKyDODhXlX?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="p-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 flex items-center gap-2 transition-colors border border-emerald-700/50">
+                                    <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
+                                    <span class="font-bold text-emerald-300">قروب الواتساب الرسمي</span>
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61595711221484&mibextid=rS40aB7S9Ucbxw6v" target="_blank" class="p-2.5 rounded-xl bg-blue-950/40 hover:bg-blue-900/60 flex items-center gap-2 transition-colors border border-blue-700/50">
+                                    <i class="fab fa-facebook text-blue-400 text-sm"></i>
+                                    <span class="font-bold text-blue-300">صفحة فيسبوك</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@batanasciencetechnology?_r=1&_t=ZS-9Ayw93nE8Qe" target="_blank" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 flex items-center gap-2 transition-colors border border-pink-700/40">
+                                    <i class="fab fa-tiktok text-pink-400 text-sm"></i>
+                                    <span class="font-bold text-pink-300">صفحة تيك توك</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 11: TRAINEE ID CARDS (بطاقات المتدربين والتحقق)     -->
+            <!-- ======================================================== -->
+            <section id="view-id-cards" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">المنظومة الرقمية للبطاقات الذكية</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">بطاقات المتدربين والتحقق الأكاديمي</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        نموذج البطاقة المعتمدة لكل متدرب مسجل بالمركز برفاعة مع باركود التحقق والبيانات المعتمدة.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
+                        <img src="assets/images/trainee-id-cards.jpg" alt="بطاقات المتدربين بمركز البطانة" class="w-full max-h-96 object-contain rounded-2xl shadow-md mb-4 mx-auto">
+                        <p class="text-xs text-slate-500 font-semibold">
+                            نماذج حقيقية لبطاقات متدربي الأمن السيبراني والمحاسبة الإلكترونية وكارت الإدارة
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="bg-gradient-to-br from-white to-slate-50 rounded-3xl p-6 sm:p-8 border-2 border-[#008b9b] shadow-xl text-start space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="assets/images/logo.png" alt="الشعار" class="w-12 h-12 object-contain">
+                                    <div>
+                                        <h4 class="text-xs font-black text-[#082138]">بطاقة متدرب معتمدة</h4>
+                                        <span class="text-[10px] text-[#008b9b] font-bold">مركز البطانة للعلوم والتكنولوجيا</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                    عضوية سارية 2026
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4 py-2">
+                                <div class="w-20 h-24 rounded-2xl bg-slate-200 border-2 border-slate-300 flex items-center justify-center text-slate-400 text-2xl overflow-hidden shrink-0">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="space-y-1 text-xs">
+                                    <span class="block text-slate-400 font-bold">اسم المتدرب:</span>
+                                    <strong class="text-sm font-black text-[#0a2540]">أحمد محمد عبد الله</strong>
+                                    <span class="block text-slate-400 font-bold mt-1">مجال التدريب:</span>
+                                    <strong class="text-[#008b9b]">الأمن السيبراني والذكاء الاصطناعي</strong>
+                                    <span class="block text-[11px] text-slate-500">المقر: رفاعة — ولاية الجزيرة</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                                <div>
+                                    <span class="block text-[10px]">الباركود الرقمي:</span>
+                                    <span class="font-mono font-bold tracking-widest text-[#082138]">||||| | ||||| || |||</span>
+                                </div>
+                                <div class="text-end">
+                                    <span class="block text-[10px]">رقم القيد:</span>
+                                    <span class="font-mono font-bold text-[#008b9b]">BST-2026-TRN</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-100 text-xs text-slate-600 leading-relaxed border border-slate-200">
+                            <i class="fas fa-circle-info text-[#008b9b] ml-1"></i>
+                            يتم تسليم البطاقة البلاستيكية الممغنطة ذات الشريحة الذكية لكل طالب فور إكمال إجراءات القبول والتسجيل بمقر المركز برفاعة.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ======================================================== -->
+            <!-- VIEW 12: CONTACT (الموقع والتواصل المباشر)               -->
+            <!-- ======================================================== -->
+            <section id="view-contact" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">أهلاً بكم في مقرنا بمدينة رفاعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">الموقع والتواصل المباشر مع إدارة المركز</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        يسعدنا استقبالكم للإرشاد الأكاديمي، التسجيل، أو الاستفسار عن كافة البرامج والدورات.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#eef8f9] text-[#008b9b] flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-map-pin"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-sm font-black text-[#0a2540]">موقع المركز:</strong>
+                                <span class="text-xs text-slate-600 leading-relaxed block mt-0.5">
+                                    السودان – مدينة رفاعة، السوق، شرق صيدلية المعلم وجنوب مستوصف الجابري الطبي.
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <strong class="block text-xs font-bold text-[#0a2540] mb-1"><i class="fas fa-phone text-[#008b9b] ml-1"></i> للاستفسار والتواصل (مكالمات وواتساب):</strong>
+                                <div class="flex flex-wrap items-center gap-4 pt-1">
+                                    <a href="tel:+249909206694" class="font-mono text-xs font-bold text-[#008b9b] hover:underline dir-ltr">+249909206694</a>
+                                    <span class="text-slate-300">•</span>
+                                    <a href="https://wa.me/249909206694" target="_blank" class="font-mono text-xs font-bold text-emerald-600 hover:underline dir-ltr">واتساب: +249909206694</a>
+                                    <span class="text-slate-300">•</span>
+                                    <span class="font-mono text-xs font-bold text-slate-700 dir-ltr">0917029294</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <strong class="block text-xs font-bold text-[#0a2540] mb-1"><i class="fas fa-envelope text-[#008b9b] ml-1"></i> البريد الإلكتروني الرسمي:</strong>
+                            <a href="mailto:bstcen@gmail.com" class="font-mono text-xs font-bold text-[#008b9b] hover:underline">bstcen@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-gradient-to-br from-[#082138] to-[#0c2e4e] text-white rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
+                            <h3 class="text-base font-black text-white flex items-center gap-2">
+                                <i class="fas fa-share-nodes text-cyan-400"></i>
+                                <span>روابط المركز الرسمية</span>
+                            </h3>
+                            <div class="space-y-2.5 pt-2 text-xs">
+                                <a href="https://chat.whatsapp.com/KWYAUUUEuhoHHKyDODhXlX?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="p-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 flex items-center justify-between transition-colors border border-emerald-700/50 group">
+                                    <span class="flex items-center gap-2.5 font-bold text-emerald-300">
+                                        <i class="fab fa-whatsapp text-emerald-400 text-base"></i>
+                                        <span>قروب الواتساب الرسمي</span>
+                                    </span>
+                                    <i class="fas fa-external-link-alt text-[10px] text-emerald-400 group-hover:translate-x-[-2px] transition-transform"></i>
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61595711221484&mibextid=rS40aB7S9Ucbxw6v" target="_blank" class="p-3 rounded-xl bg-blue-950/40 hover:bg-blue-900/60 flex items-center justify-between transition-colors border border-blue-700/50 group">
+                                    <span class="flex items-center gap-2.5 font-bold text-blue-300">
+                                        <i class="fab fa-facebook text-blue-400 text-base"></i>
+                                        <span>صفحة فيسبوك</span>
+                                    </span>
+                                    <i class="fas fa-external-link-alt text-[10px] text-blue-400 group-hover:translate-x-[-2px] transition-transform"></i>
+                                </a>
+                                <a href="https://www.tiktok.com/@batanasciencetechnology?_r=1&_t=ZS-9Ayw93nE8Qe" target="_blank" class="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 flex items-center justify-between transition-colors border border-pink-700/40 group">
+                                    <span class="flex items-center gap-2.5 font-bold text-pink-300">
+                                        <i class="fab fa-tiktok text-pink-400 text-base"></i>
+                                        <span>صفحة تيك توك</span>
+                                    </span>
+                                    <i class="fas fa-external-link-alt text-[10px] text-pink-400 group-hover:translate-x-[-2px] transition-transform"></i>
+                                </a>
+                                <a href="https://wa.me/249909206694" target="_blank" class="p-3 rounded-xl bg-emerald-950/20 hover:bg-emerald-900/40 flex items-center justify-between transition-colors border border-emerald-600/30 group">
+                                    <span class="flex items-center gap-2.5 font-bold text-emerald-200">
+                                        <i class="fab fa-whatsapp text-emerald-400 text-base"></i>
+                                        <span>محادثة واتساب المباشرة (+249909206694)</span>
+                                    </span>
+                                    <i class="fas fa-external-link-alt text-[10px] text-emerald-400 group-hover:translate-x-[-2px] transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ======================================================== -->
+            <!-- VIEW 13: FAQ (أسئلة شائعة حول المركز)                   -->
+            <!-- ======================================================== -->
+            <section id="view-faq" class="platform-view space-y-6 text-start">
+                
+                <div>
+                    <span class="text-xs font-bold text-[#008b9b] block mb-1">معلومات شاملة حول مركز البطانة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0a2540]">أسئلة شائعة حول المركز</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        إجابات سريعة على أكثر الأسئلة تكراراً حول مركز البطانة للعلوم والتكنولوجيا برفاعة.
+                    </p>
+                </div>
+
+                <div id="faqContainer" class="space-y-3">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+                <!-- Contact CTA -->
+                <div class="bg-gradient-to-br from-[#082138] to-[#0c2e4e] rounded-3xl p-6 text-white text-center space-y-3">
+                    <i class="fas fa-headset text-3xl text-cyan-300"></i>
+                    <h3 class="text-base font-black">لم تجد إجابة لسؤالك؟</h3>
+                    <p class="text-xs text-slate-300">تواصل مع فريق الدعم مباشرة عبر واتساب أو اتصل بنا</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="https://wa.me/249909206694" target="_blank" class="py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2">
+                            <i class="fab fa-whatsapp"></i> واتساب: +249909206694
+                        </a>
+                        <button onclick="switchView('contact')" class="py-2.5 px-5 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white font-bold text-xs flex items-center gap-2">
+                            <i class="fas fa-map-location-dot"></i> موقعنا ومعلومات التواصل
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Bottom Platform Footer Bar -->
+        <footer class="h-12 bg-white border-t border-slate-200 px-4 sm:px-6 flex items-center justify-between text-slate-500 text-xs shrink-0 select-none">
+            <div class="flex items-center gap-2 text-[11px]">
+                <span class="font-bold text-[#082138]">مركز البطانة للعلوم والتكنولوجيا</span>
+                <span>•</span>
+                <span>مدينة رفاعة — ولاية الجزيرة — السودان</span>
+            </div>
+            <div class="text-[11px] text-slate-400 hidden sm:block">
+                جميع الحقوق محفوظة 2026 © — منصة التدريب والتأهيل الأكاديمي
+            </div>
+            <div></div>
+        </footer>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- UNIVERSAL MODAL SYSTEM                                   -->
+    <!-- ======================================================== -->
+    <div id="universalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div id="universalModalContent" class="w-full flex items-center justify-center">
+            <!-- Modal Content Injected Dynamically by JS -->
+        </div>
+    </div>
+
+    <!-- JavaScript Data and Application Logic -->
+    <script src="js/data.js"></script>
+    <script src="js/cloud-sync.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+
