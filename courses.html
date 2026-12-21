@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الدورات والبرامج التدريبية المعتمدة | مركز البطانة للعلوم والتكنولوجيا — رفاعة</title>
+    <meta name="description" content="جدول الدورات والبرامج التدريبية المعتمدة لمركز البطانة للعلوم والتكنولوجيا بمدينة رفاعة، ولاية الجزيرة. برامج الذكاء الاصطناعي، الأمن السيبراني، بايثون، امتحان المعادلة للقانون، واللغة الإنجليزية.">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    
+    <!-- Google Fonts: Cairo, Tajawal, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#082138',
+                            dark: '#051829',
+                            text: '#0a2540',
+                            card: '#0c2e4e'
+                        },
+                        teal: {
+                            primary: '#008b9b',
+                            hover: '#007584',
+                            light: '#eef8f9',
+                            border: '#d2eff2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="h-full flex overflow-hidden bg-[#f8fcfd] text-slate-800 antialiased selection:bg-[#008b9b] selection:text-white">
+
+    <!-- ======================================================== -->
+    <!-- DYNAMIC SIDEBAR (Same Structure & Styling)               -->
+    <!-- ======================================================== -->
+    <aside id="platformSidebar" class="hidden md:flex flex-col w-72 bg-[#082138] text-white shrink-0 border-l border-cyan-900/60 shadow-2xl relative z-40 h-full select-none">
+        
+        <!-- Sidebar Brand Header -->
+        <div class="h-20 flex items-center justify-between px-4 border-b border-cyan-900/50 bg-[#051829]/70 sidebar-logo-container">
+            <a href="index.html#dashboard" class="flex items-center gap-3 overflow-hidden">
+                <div class="relative w-12 h-12 rounded-2xl p-1 bg-white/10 border border-cyan-400/40 flex items-center justify-center shrink-0 shadow-inner group">
+                    <img src="assets/images/logo.png" alt="شعار مركز البطانة" class="w-full h-full object-contain">
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[#082138]"></span>
+                </div>
+                <div class="sidebar-header-text text-start overflow-hidden">
+                    <h1 class="text-sm font-black text-white leading-tight truncate">مركز البطانة</h1>
+                    <span class="text-[10px] text-cyan-300 font-bold block truncate">للعلوم والتكنولوجيا • رفاعة</span>
+                </div>
+            </a>
+
+            <button onclick="toggleSidebar()" aria-label="Toggle Sidebar" class="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-[#008b9b] text-cyan-300 hover:text-white flex items-center justify-center transition-all border border-cyan-800/60 shrink-0">
+                <i id="sidebarToggleIcon" class="fas fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-5 text-xs font-semibold">
+            <div>
+                <span class="sidebar-section-title text-[10px] uppercase font-black tracking-wider text-cyan-400/80 px-3 mb-2 block text-start">
+                    التنقل السريع
+                </span>
+                <nav class="space-y-1">
+                    <a href="index.html#dashboard" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-house-chimney text-cyan-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الرئيسية والمنصة</span>
+                    </a>
+                    <a href="courses.html" class="sidebar-link active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-book-open text-cyan-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الدورات التدريبية المعتمدة</span>
+                        <span class="sidebar-badge mr-auto px-2 py-0.5 rounded-full bg-[#008b9b] text-white text-[10px] font-black">رابط مستقل</span>
+                    </a>
+                    <a href="index.html#skills" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-brain text-emerald-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">مهارات يوفرها المركز</span>
+                    </a>
+                    <a href="index.html#journey" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-route text-amber-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">رحلة الطالب لسوق العمل</span>
+                    </a>
+                    <a href="index.html#verify" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-award text-yellow-400 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">التحقق من الشهادات (QR)</span>
+                    </a>
+                    <a href="index.html#partners" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-handshake text-teal-300 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">الشراكات المؤسسية</span>
+                    </a>
+                    <a href="index.html#admission" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white transition-all text-start">
+                        <i class="fas fa-file-signature text-teal-300 w-5 text-center text-sm"></i>
+                        <span class="sidebar-text font-bold">بوابة القبول والتسجيل</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-cyan-900/60 bg-[#051829]/90 text-start">
+            <a href="https://wa.me/249917029294?text=استفسار%20عن%20جدول%20الدورات%20المعتمدة" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md">
+                <i class="fab fa-whatsapp text-sm"></i>
+                <span class="sidebar-text">واتساب شؤون الدورات</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- MAIN COURSES VIEWPORT                                    -->
+    <!-- ======================================================== -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+        
+        <!-- Topbar -->
+        <header id="platformTopbar" class="h-20 bg-white border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 shadow-sm relative z-30 select-none">
+            <div class="flex items-center gap-3">
+                <a href="index.html#dashboard" class="md:hidden p-2 rounded-xl bg-slate-100 text-[#082138]">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="text-start">
+                    <h2 class="text-sm sm:text-base font-black text-[#0a2540] flex items-center">
+                        <i class="fas fa-book-open text-[#008b9b] ml-2"></i> بوابة الدورات والبرامج المعتمدة (رابط مستقل)
+                    </h2>
+                    <div class="flex items-center gap-2 text-[11px] text-slate-400 font-semibold">
+                        <span>مركز البطانة برفاعة</span>
+                        <span>/</span>
+                        <span class="text-[#008b9b]">الدورات التدريبية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="index.html#admission" class="py-2.5 px-4 rounded-xl bg-[#008b9b] hover:bg-[#007584] text-white text-xs font-bold transition-all shadow-sm">
+                    التقديم الفوري
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8 space-y-6">
+            
+            <!-- Page Header Card -->
+            <div class="bg-gradient-to-r from-[#051829] via-[#082138] to-[#0a2540] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-cyan-900/60 text-start space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-500/30">
+                    البرامج الأكاديمية والمهنية المعتمدة 2026
+                </span>
+                <h1 class="text-xl sm:text-3xl font-black">الدورات التدريبية المعتمدة بمركز البطانة برفاعة</h1>
+                <p class="text-xs sm:text-sm text-cyan-100 max-w-3xl leading-relaxed">
+                    استعرض كافة الدورات التخصصية، أسماء الأساتذة، سيرهم الذاتية، فترات الانعقاد ومواعيد المحاضرات، مع إمكانية التسجيل المباشر وصلاحيات الإدارة والتحكم الكاملة.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200 text-start">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterCourses('all')" data-category="all" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#008b9b] text-white shadow-sm">
+                        جميع الدورات (All)
+                    </button>
+                    <button onclick="filterCourses('حاسوب')" data-category="حاسوب" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        الحاسوب والذكاء الاصطناعي
+                    </button>
+                    <button onclick="filterCourses('السيبراني')" data-category="السيبراني" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        الأمن السيبراني
+                    </button>
+                    <button onclick="filterCourses('البرمجة')" data-category="البرمجة" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        البرمجة (Python)
+                    </button>
+                    <button onclick="filterCourses('القانون')" data-category="القانون" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        القانون وامتحان المعادلة
+                    </button>
+                    <button onclick="filterCourses('الإنجليزية')" data-category="الإنجليزية" class="course-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        اللغة الإنجليزية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div id="allCoursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically rendered by JS -->
+            </div>
+
+        </main>
+
+        <!-- Bottom Platform Footer Bar -->
+        <footer class="h-12 bg-white border-t border-slate-200 px-4 sm:px-6 flex items-center justify-between text-slate-500 text-xs shrink-0 select-none">
+            <div class="flex items-center gap-2 text-[11px]">
+                <span class="font-bold text-[#082138]">مركز البطانة للعلوم والتكنولوجيا</span>
+                <span>•</span>
+                <span>مدينة رفاعة — ولاية الجزيرة — السودان</span>
+            </div>
+            <div class="text-[11px] text-slate-400 hidden sm:block">
+                جميع الحقوق محفوظة 2026 © — منصة التدريب والتأهيل الأكاديمي
+            </div>
+            <div></div>
+        </footer>
+
+    </div>
+
+    <!-- Universal Modal System -->
+    <div id="universalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div id="universalModalContent" class="w-full flex items-center justify-center">
+        </div>
+    </div>
+
+    <!-- JavaScript Data and Application Logic -->
+    <script src="js/data.js"></script>
+    <script src="js/cloud-sync.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
