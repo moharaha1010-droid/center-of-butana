@@ -1,7 +1,14 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T20:24:23.762Z",
+  "updatedAt": "2026-12-21T20:31:35.615Z",
   "certificates": [
+    {
+      "studentName": "يعقوب قمر الدين الشكري",
+      "studentNameEn": "Dfyyu",
+      "courseName": "Ai",
+      "certSerial": "BST-2026-Ap",
+      "instructor": "Tyuuuu"
+    },
     {
       "studentName": "عمر هاشم عثمان",
       "studentNameEn": "omer hashim osman",
